@@ -1,0 +1,5 @@
+{
+  "_설명": "첫 화면·계산기·안내서가 함께 쓰는 접속 비밀번호의 요약값입니다. 비밀번호 자체는 어디에도 적지 않습니다. 바꾸려면: node tools/set_password.mjs 실행 후 node tools/build.mjs",
+  "sha256": "888fa60f08bc9df572f798f423de3e823f6f0413c70e8dec0bbcdf3b84df7fff",
+  "fnv1a": "4350f871"
+}

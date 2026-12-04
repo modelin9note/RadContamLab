@@ -1,0 +1,42 @@
+<section id="view-air" class="view" aria-label="Air Sampler 공기중 방사능농도 평가">
+ <div class="air-hero"><div><div class="kicker">10 / AIR SAMPLING · v1.5</div><h2>공기 중 방사능농도 <span class="air-beta">P · G · I</span></h2><p>채취 공기량 → 필터 포집 → GM 순계수 → 붕괴·효율보정 → Bq/m³. 모든 계산 단계를 확인할 수 있습니다.</p></div>
+ <div class="air-header-action"><button id="airHelp" class="btn" type="button">ⓘ 산출 수식</button><button id="airReportJump" class="btn primary" type="button">보고서·출력</button></div></div>
+ <div class="air-toolbar no-print" role="group" aria-label="공기 시료 분석 기능 이동"><button data-air-jump="air-sampler">① 채취</button><button data-air-jump="air-filters">② 필터</button><button data-air-jump="air-results">③ 결과</button><button data-air-jump="air-export">④ 출력</button></div>
+ <div id="airWarn" class="air-banner" role="status">교육용 예제값이 입력되어 있습니다. 실제 계수·교정값으로 교체해야 합니다.</div>
+ <div class="air-kpis" aria-live="polite"><div><span>채취 공기량</span><strong id="airKVolume">—</strong><small>m³ · 선택한 체적 기준</small></div><div><span>최대 유효 결과</span><strong id="airKMax">—</strong><small id="airKMaxSub">Bq/m³</small></div><div><span>검출 판단</span><strong id="airKDetect">—</strong><small>계수통계 기반 · 채널별</small></div></div>
+ <div class="air-card" id="air-sampler"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 01 · AIR COLLECTION</div><h3>채취 공기량과 시간</h3><p>유량×채취시간 또는 적산 체적을 입력합니다. 공기량은 필터 P·G·I가 동일 유로에 있다는 가정입니다.</p></div><button type="button" class="btn mini" id="airPreset">예제 초기화</button></div>
+ <div class="air-form">
+ <label>시료 ID<input id="airSampleId" data-air-global="sampleId" maxlength="80" placeholder="예: AIR-2026-001"></label>
+ <label>측정 위치<input id="airLocation" data-air-global="location" maxlength="100" placeholder="예: 작업구역 A"></label>
+ <label>채취 체적 입력 방식<select id="airVolumeMode" data-air-global="volumeMode"><option value="flow">평균 유량 × 채취시간</option><option value="measured">적산 체적 입력</option></select></label>
+ <label>유량<input id="airFlow" data-air-global="flow" type="number" step="any" min="0"></label>
+ <label>유량 단위<select id="airFlowUnit" data-air-global="flowUnit"><option value="L/min">L/min</option><option value="m3/h">m³/h</option><option value="m3/min">m³/min</option><option value="cfm">ft³/min (CFM)</option></select></label>
+ <label>채취시간<input id="airSampleTime" data-air-global="sampleTime" type="number" step="any" min="0"></label>
+ <label>채취시간 단위<select id="airSampleTimeUnit" data-air-global="sampleTimeUnit"><option value="min">min</option><option value="h">h</option><option value="s">s</option></select></label>
+ <label>적산 체적<input id="airVolume" data-air-global="volume" type="number" step="any" min="0"></label>
+ <label>적산 체적 단위<select id="airVolumeUnit" data-air-global="volumeUnit"><option value="m3">m³</option><option value="L">L</option><option value="ft3">ft³</option></select></label>
+ </div><details class="air-advanced"><summary>고급: 공기 표준상태 보정·유량 불확도</summary><div class="air-form">
+ <label>체적 기준<select data-air-global="volumeBasis" id="airVolumeBasis"><option value="actual">현장 실제 공기량 (actual m³)</option><option value="standard">표준 공기량 (std m³)로 보정</option></select></label>
+ <label>채취 기체 온도 (°C)<input data-air-global="tempC" type="number" step="any"></label>
+ <label>채취 기체 절대압력 (kPa)<input data-air-global="pressure" type="number" step="any" min="0"></label>
+ <label>기준 온도 (°C)<input data-air-global="refTempC" type="number" step="any"></label>
+ <label>기준 절대압력 (kPa)<input data-air-global="refPressure" type="number" step="any" min="0"></label>
+ <label>채취 공기량 상대 표준불확도 (%)<input data-air-global="flowUnc" type="number" step="any" min="0" max="100"></label>
+ </div><p class="air-note">표준상태 환산은 이상기체의 단순 P/T 변환이며, 건조공기 여부·압력/온도 측정 위치·기기 보정 여부는 별도로 확인해야 합니다.</p></details></div>
+ <div class="air-card" id="air-filters"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 02 · FILTER & COUNTING</div><h3>P / G / I 필터별 계수 입력</h3><p>각 채널은 독립적인 측정값·포집효율·검출기 응답을 갖습니다. 숫자는 사용법을 보여주는 임의 예제입니다.</p></div><button type="button" id="airCopyFromGM" class="btn mini">기존 GM 계수값 → P</button></div>
+ <div class="air-filterchips" id="airFilterChips"><button type="button" data-air-filter="P" aria-pressed="true">P · 입자상</button><button type="button" data-air-filter="G" aria-pressed="false">G · 기체상</button><button type="button" data-air-filter="I" aria-pressed="false">I · 요오드</button></div>
+ <div id="airFilterEditor" class="air-filtereditor"></div>
+ </div>
+ <div class="air-card" id="air-results"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 03 · RESULTS & TRACEABILITY</div><h3>공기 중 농도 · 신뢰성 · MDA</h3><p>순계수율과 결정임계값, 검출가능농도(MDC_air)를 분리하여 확인합니다.</p></div><div><button id="airCopySummary" type="button" class="btn mini">결과 복사</button></div></div>
+ <div class="air-form" style="margin-bottom:14px"><label>표시 단위<select id="airOutputUnit" data-air-global="outputUnit"><option value="Bq/m3">Bq/m³</option><option value="mBq/m3">mBq/m³</option><option value="Bq/L">Bq/L</option><option value="pCi/L">pCi/L</option><option value="pCi/m3">pCi/m³</option><option value="uCi/m3">μCi/m³</option><option value="dpm/m3">dpm/m³</option></select></label><label>표시 유효숫자<select id="airDigits" data-air-global="digits"><option value="3">3자리</option><option value="4">4자리</option><option value="5">5자리</option><option value="6">6자리</option><option value="8">8자리</option></select></label><label>판정 기준 (선택, Bq/m³)<input id="airLimit" data-air-global="limit" type="number" step="any" min="0" placeholder="법규치 자동 선택 안 함"></label></div>
+ <div id="airResultCards" class="air-resultgrid"></div>
+ <details class="air-advanced" open><summary>수식 계산 단계 · 입력 → 중간 결과 → 최종 결과</summary><div id="airSteps" class="air-steps"></div></details>
+ <details class="air-advanced"><summary>채널 비교 · 상대불확도 예산 · 검출한계</summary><div id="airComparison" class="tbl-wrap"></div><div id="airGraph" class="air-chart"></div></details>
+ <details class="air-advanced"><summary>P+G+I 합산 (적용조건 확인 필요)</summary><label class="air-consent"><input type="checkbox" id="airDisjoint"> 각 채널의 대상 핵종·화학형이 서로 중복되지 않고, 동일 공기량을 대표하며, 유효 교정이 확인됨을 사용자 판단으로 선언</label><div id="airSum"></div></details>
+ </div>
+ <div class="air-card" id="air-export"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 04 · DOCUMENT & EXPORT</div><h3>보고서 · 결과 보관 · 이미지 출력</h3><p>모든 결과에 계산조건, 검출한계, 계측 이력과 주의사항을 함께 포함합니다.</p></div></div>
+ <div class="air-exportgrid"><button id="airPdf" class="air-exportbtn" type="button"><strong>PDF</strong><small>인쇄 → PDF로 저장</small></button><button id="airPng" class="air-exportbtn" type="button"><strong>PNG</strong><small>고해상도 결과 이미지</small></button><button id="airJpg" class="air-exportbtn" type="button"><strong>JPG</strong><small>결과 이미지</small></button><button id="airCsv" class="air-exportbtn" type="button"><strong>CSV</strong><small>단계별 수치 포함</small></button><button id="airJson" class="air-exportbtn" type="button"><strong>JSON</strong><small>입력·결과·메타데이터</small></button><button id="airMd" class="air-exportbtn" type="button"><strong>MD</strong><small>연구보고서 형식</small></button><button id="airCopy" class="air-exportbtn" type="button"><strong>복사</strong><small>전체 텍스트</small></button><button id="airShare" class="air-exportbtn" type="button"><strong>공유</strong><small>지원 모바일 브라우저</small></button></div>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0"><label class="air-consent"><input type="checkbox" data-air-global="remember" id="airRemember">이 기기에 자동 저장(기본 꺼짐)</label><button class="btn mini" id="airForget" type="button">저장된 Air 데이터 삭제</button></div><div class="air-form" style="margin-top:14px"><label>JSON 프로젝트 불러오기<input id="airImport" type="file" accept=".json,application/json"></label><label>보고서 작성자·기기<input id="airOperator" data-air-global="operator" maxlength="120" placeholder="작성자 / GM 기기 / 교정번호"></label></div>
+ <div class="air-banner light"><strong>공식 보고 한계:</strong> 이 기능의 PDF는 브라우저 인쇄 기능으로 저장합니다. PNG/JPG는 결과표와 단계별 숫자를 포함하는 <em>보고서 이미지</em>입니다. 실제 측정·교정자료의 품질보증 및 승인 없이 규제 판정에 사용하지 마십시오.</div>
+ </div>
+</section>

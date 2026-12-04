@@ -1,0 +1,159 @@
+/* ===== RadContam Lab v2.1 — 가독성·모바일 사용성 층 =====
+   v1.5/v2.0 스타일 뒤에 덧붙는다. 계산 로직과 화면 구조는 건드리지 않는다.
+   기준: 글자 12px 이상(첨자 11px), 명암비 4.5:1 이상, 모바일 터치 영역 44px 이상, 모바일 입력칸 글자 16px 이상.
+   점검: node tools/audit_ux.mjs */
+
+/* ---------- 1. 색 ---------- */
+/* 강조색 버튼 위의 글자색. 어두운 테마는 강조색이 밝아서 흰 글자가 보이지 않았다(명암비 1.3~2.2:1). */
+:root:not([data-theme]),[data-theme="light"]{--on-accent:#fff;--muted:#506479;--accent:#0f6a9d;--warning:#8f4f06;--good:#1d6a49}
+[data-theme="dark"]{--on-accent:#0c1624}
+[data-theme="contrast"]{--on-accent:#000}
+[data-theme="sepia"]{--on-accent:#fff;--muted:#6a5341;--accent:#87501f;--warning:#8a4c07;--danger:#a5403a;--good:#316641}
+[data-theme="blueprint"]{--on-accent:#0a2440;--danger:#ffa8a8}
+[data-theme="forest"]{--on-accent:#fff;--muted:#4b675a;--accent:#1d6c45;--warning:#855608;--danger:#9a3535;--good:#1f6a3d}
+/* :root 에서 한 번만 계산되던 파생색을 테마가 걸린 요소에서 다시 계산한다.
+   (이전에는 어두운 테마에서도 밝은 배경이 남아 MDA·시나리오 화면 머리말과 바로가기 버튼 글자가 사라졌다.) */
+[data-theme]{--adv-soft:color-mix(in srgb,var(--accent) 8%,var(--panel));--adv-border:color-mix(in srgb,var(--accent) 22%,var(--line));--focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+.auth-logo,.auth-submit,.mobile-presetstrip button:first-child,.uc-kind button[aria-pressed=true],.uc-actions button.uc-primary,.uc-advanced-tabs button[aria-pressed=true]{color:var(--on-accent)}
+html{background:var(--bg)}
+
+/* ---------- 2. 글자 크기 ---------- */
+/* '글자 크기' 설정이 본문 일부에만 먹던 것을 화면 전체(rem)에 적용한다. 13~22px 범위에서 전체가 함께 커지고, 그 밖은 본문만 따라간다. */
+html{font-size:clamp(13px,var(--fontsize,16px),22px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--t-xs:max(12px,.75rem);--t-sm:max(12.5px,.8125rem);--t-md:max(13px,.84rem);--hdr-h:64px}
+sub,sup{font-size:max(11px,.8em);line-height:0}
+.meta,.kicker,.tag,.stat em,.adv-eyebrow,.adv-kpis span,.uc-eyebrow,.uc-tile small,.air-beta,.air-eyebrow,.air-pill,.air-exportbtn small,.air-step span,.air-step code,.auth-eyebrow,.legend,.iso-combined span,.iso-combined small,.air-kpis span,.air-kpis small,.air-resultcard small,.tiny,.sidebar-note,.footer,.suite-links a{font-size:var(--t-xs)}
+.stat span,.uc-result-label,.uc-factor,.uc-muted,.uc-empty,.uc-section-foot,.air-note,.air-toggle,.air-resultcard .air-mini,.air-editorhead p,.adv-small,.adv-simple-table>div,small,.small{font-size:var(--t-sm)}
+.head h1 span{font-size:var(--t-xs)!important}
+.page-title .kicker{font-size:var(--t-xs)}
+/* 공기시료 필터 편집기의 '사용' 체크: 세로로 한 글자씩 쪼개지던 것을 한 줄로 */
+.air-filtereditor .air-toggle{flex-direction:row;align-items:center;flex:none;white-space:nowrap;gap:8px;color:var(--ink)}
+.meta{letter-spacing:.09em}
+.kicker,.adv-eyebrow,.uc-eyebrow,.air-eyebrow{letter-spacing:.05em}
+.air-pill{padding:4px 9px;font-weight:700}
+.air-formula{font-size:var(--t-sm);line-height:1.6}
+.air-step strong{font-size:max(14px,.9rem)}
+.eq,.adv-equations{line-height:1.7}
+.alert,.adv-note,.air-banner,.uc-hint{line-height:1.6}
+.field label,.adv-form label,.air-form label,.air-filtereditor label,.uc-label,.uc-fieldgrid label{font-size:var(--t-md);line-height:1.45}
+/* 숫자 결과: 자릿수가 흔들리지 않게 고정폭 숫자 */
+.stat b,.air-kpis strong,.adv-kpis strong,.air-resultcard strong.value,.uc-result-number,.iso-combined strong,.mobile-summary strong{font-variant-numeric:tabular-nums}
+
+/* ---------- 3. 그래프·지도 ---------- */
+/* 그래프 위에서 손가락으로 화면을 내릴 수 없던 문제(touch-action:none)를 푼다. */
+.canvasbox canvas{touch-action:auto}
+/* 오염 지도: 표시 상자와 그림의 가로세로비가 달라 누른 위치와 프로브 위치가 어긋났다. 상자를 정사각형으로 맞춘다. */
+.canvasbox canvas.square{width:min(100%,460px)!important;height:auto!important;max-height:none!important;aspect-ratio:1/1;object-fit:fill;margin:0 auto;touch-action:manipulation;cursor:crosshair}
+.air-chart{max-height:none;overflow:hidden}
+.air-chart canvas{max-width:100%;height:auto}
+
+/* ---------- 4. 표 ---------- */
+.rc-scrollable{position:relative}
+.rc-scrollable::before{content:'↔ 옆으로 밀어서 나머지 열 보기';display:block;position:sticky;left:0;width:max-content;max-width:100%;font-size:var(--t-xs);font-weight:650;color:var(--muted);padding:0 0 6px}
+.rc-scrollable table th:first-child,.rc-scrollable table td:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line)}
+th{color:var(--ink);font-weight:700}
+td,th{line-height:1.5}
+
+/* ---------- 5. 결과값 눌러서 복사 · 맨 위로 ---------- */
+#appShell :is(.stat b,.air-kpis strong,.adv-kpis strong,.air-resultcard strong.value,.iso-combined strong,.uc-result-number){cursor:copy;border-radius:6px;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){#appShell :is(.stat b,.air-kpis strong,.adv-kpis strong,.air-resultcard strong.value,.iso-combined strong,.uc-result-number):hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}}
+.rc-copied{animation:rcFlash .7s ease-out}
+@keyframes rcFlash{from{background:color-mix(in srgb,var(--accent) 30%,transparent)}to{background:transparent}}
+#rcTop{position:fixed;right:16px;bottom:22px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;font-weight:800;box-shadow:0 6px 18px rgba(15,37,57,.16);display:none;align-items:center;justify-content:center}
+#rcTop.show{display:flex}
+html:not(.gm-unlocked) #rcTop{display:none!important}
+.rc-caps{color:var(--warning);font-size:var(--t-sm);font-weight:650;margin:8px 0 0}
+.rc-ctx{cursor:pointer}
+
+/* ---------- 6. 모바일(≤820px) ---------- */
+@media (max-width:820px){
+ html{scroll-padding-top:calc(var(--hdr-h) + 66px)}
+ .air-card,.air-hero,.card,.adv-card,.uc-card{scroll-margin-top:calc(var(--hdr-h) + 66px)}
+ /* 6-1. 글자: 고정 px 를 rem 으로 바꿔 글자 크기 설정을 따르게 한다 */
+ .page-title p,.field small,.help p,.eq,table,.btn.mini,.mobile-presetstrip button{font-size:var(--t-md)}
+ .alert,.adv-note,.air-banner,.uc-hint{font-size:max(13.5px,.86rem)}
+ .check,.setting-field label,#toast,.air-consent{font-size:max(14px,.9rem)}
+ .stat span{font-size:var(--t-sm);line-height:1.4}
+ .stat em{font-size:var(--t-xs)}
+ .sheet-head h2{font-size:1.2rem}
+ .mobile-menu-option{font-size:1rem}
+ .head h1{font-size:clamp(1rem,4.6vw,1.12rem)}
+ /* 6-2. 입력칸: 16px 미만이면 iOS 가 화면을 확대한다 */
+ .field input,.field select,.field textarea,.uc-num,.uc-select,.uc-text,.uc-batcharea,.adv-form input,.adv-form select,.air-form input,.air-form select,.air-filtereditor input,.air-filtereditor select,.air-filtereditor textarea,table input,.auth-input-wrap input,.setting-field select,.card-header .inline select{font-size:max(16px,1rem)!important}
+ .uc-searchbar .uc-text{min-height:46px}
+ /* 6-3. 터치 영역 44px */
+ .mobile-hbtn{min-width:44px;min-height:44px}
+ .btn,.btn.mini,.btn:not(.mini){min-height:44px}
+ .btn.mini{padding:8px 12px}
+ .stepper-btn{flex-basis:44px}
+ .stepper{min-height:50px}
+ .mobile-presetstrip button,.uc-chips button,.uc-tile button,.air-quickstrip button,.uc-sublinks button,#view-converter .uc-hero .uc-sublinks button,.adv-hero a,.uc-swap,.uc-advanced-tabs button,.adv-guide-links a,.uc-kind button{min-height:44px;min-width:44px}
+ .adv-hero a,.adv-guide-links a{display:inline-flex;align-items:center}
+ .uc-chips button{padding:8px 13px;font-size:var(--t-md)}
+ .uc-tile button{padding:6px 4px}
+ .air-quickstrip button{padding:8px 13px;font-size:var(--t-md)}
+ .card-header .inline select,select{min-height:46px}
+ summary{min-height:44px;padding-top:10px;padding-bottom:10px;box-sizing:border-box}
+ .help summary,.air-advanced summary,.adv-details summary{min-height:44px;padding-top:10px;padding-bottom:10px;line-height:1.5}
+ .air-consent,.air-toggle,.auth-options label,.check{min-height:44px;align-items:center}
+ .air-consent{padding:4px 0;line-height:1.5}
+ .air-consent input,.air-toggle input,.auth-options input{width:20px;height:20px;flex:0 0 20px;margin:0}
+ .setting-field input[type=range]{height:44px}
+ input[type=file]{min-height:44px;padding-top:9px}
+ .sheet-close{min-width:46px;min-height:46px}
+ .air-cardhead>button,.air-cardhead>div>button{min-height:44px}
+ #view-iso7503 .air-header-action a.btn,.air-header-action button{min-height:44px}
+ /* 6-4. 하단 탭 */
+ .mobile-quick{height:calc(74px + env(safe-area-inset-bottom))}
+ .mobile-quick .mobile-tab{font-size:clamp(12px,.75rem,14px);font-weight:750;gap:2px;min-height:56px;letter-spacing:-.02em}
+ .mobile-tab .mobile-icon{font-size:22px}
+ .mobile-tab.selected{box-shadow:inset 0 3px 0 var(--accent)}
+ #rcTop{bottom:calc(86px + env(safe-area-inset-bottom));right:12px}
+ /* 6-5. 상단 요약 띠: 숫자와 단위를 나눠 잘리지 않게 하고, 화면마다 그 화면의 결과를 보여 준다 */
+ .mobile-summary{top:var(--hdr-h);padding:7px 6px;gap:0}
+ .mobile-summary > div{padding:1px 6px}
+ .mobile-summary span{font-size:12px;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
+ .mobile-summary span i{font-style:normal;font-weight:600;opacity:.9}
+ .mobile-summary strong{font-size:clamp(15px,4.6vw,19px);line-height:1.3}
+ .mobile-summary strong.rc-long{font-size:clamp(12.5px,3.5vw,15px);line-height:1.6}
+ body:is([data-view="converter"],[data-view="calibration"],[data-view="report"]) .mobile-summary{display:none!important}
+ body:is([data-view="air"],[data-view="iso7503"]) #mobileSummary{display:none!important}
+ body:not([data-view="air"]):not([data-view="iso7503"]) #rcCtxSummary{display:none!important}
+ /* 6-6. 여백·배치 */
+ /* 핵심 결과 숫자는 본문보다 뚜렷하게 (이전 16.8px → 21~26px) */
+ .stat b{font-size:clamp(1.3rem,6vw,1.6rem);line-height:1.25}
+ .four .stat b{font-size:clamp(1.15rem,5vw,1.4rem)}
+ .head .brand{min-width:0;overflow:hidden}
+ .head h1{overflow:hidden;text-overflow:ellipsis}
+ .air-resultcard strong.value{font-size:clamp(1.3rem,6vw,1.7rem)}
+ .air-kpis strong{font-size:clamp(1.15rem,5vw,1.4rem)}
+ .air-exportbtn{min-height:68px}
+ .air-exportbtn small{line-height:1.35}
+ .air-stepgrid{gap:6px}
+ .air-step{padding:9px 11px}
+ .tbl-wrap,.uc-scroll{overscroll-behavior-x:contain}
+ td,th{padding:11px 10px}
+}
+/* 글을 적는 칸(시료 ID·위치·비고 등)은 한 줄을 통째로 써서 내용이 잘리지 않게 한다 */
+@media (max-width:540px){
+ .air-form label:has(> input:not([type=number]):not([type=file]):not([type=checkbox])){grid-column:1/-1}
+ .air-form label:has(> input[type=checkbox]){grid-column:1/-1;min-height:44px;justify-content:flex-start!important;gap:10px;font-size:max(14px,.9rem);color:var(--ink)}
+ .air-form label:has(> input[type=checkbox]) input{width:20px!important;height:20px;flex:0 0 20px}
+}
+/* 좁은 화면(≤380px): 증감 버튼이 붙은 입력칸은 한 줄을 통째로 써서 큰 값(예: 123456)이 잘리지 않게 한다 */
+@media (max-width:380px){
+ .field.rc-wide{grid-column:1/-1}
+ .field label{font-size:max(12.5px,.8rem)}
+ .mobile-summary strong{font-size:15px}
+}
+/* 아주 좁은 화면(≤340px): 증감 버튼이 붙은 입력칸은 한 줄에 하나씩, 요약 띠의 단위는 다음 줄로 */
+@media (max-width:340px){
+ .formgrid,.adv-form{grid-template-columns:1fr}
+ .mobile-tab .mobile-icon{font-size:19px}
+ .head .logo,.head h1 span{display:none}
+ .mobile-summary span i{display:block}
+ .mobile-summary span{line-height:1.25}
+}
+@media (min-width:821px){#rcCtxSummary{display:none!important}}
+@media print{#rcTop,#rcCtxSummary,.rc-scrollable::before{display:none!important}}
+@media (prefers-reduced-motion:reduce){.rc-copied{animation:none}}

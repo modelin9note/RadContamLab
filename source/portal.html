@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RadContam Lab">
+<title>RadContam Lab v__VERSION__ — 표면오염 계측 계산 + 지침서</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<script>
+/* 첫 화면을 그리기 전에: 이미 확인된 사용자면 잠금 화면을 건너뛰고, 계산기에서 고른 테마(밝음/어두움 계열)를 따른다. */
+(function () {
+  var D = '__SHA256__', el = document.documentElement, ok = false, theme = 'system';
+  try { ok = sessionStorage.getItem('gm-frisker-mobile-auth-session-v12') === D; } catch (e) {}
+  try { if (!ok) { var r = JSON.parse(localStorage.getItem('gm-frisker-mobile-auth-remember-v12') || 'null'); ok = !!(r && r.digest === D && r.until > Date.now()); } } catch (e) {}
+  try { var p = JSON.parse(localStorage.getItem('gm-lab-prefs-v11') || 'null'); if (p && typeof p.theme === 'string') theme = p.theme; } catch (e) {}
+  if (ok) el.classList.add('gm-unlocked');
+  var dark = theme === 'system' ? !!(window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches) : ['dark', 'contrast', 'blueprint'].indexOf(theme) >= 0;
+  el.setAttribute('data-theme', dark ? 'dark' : 'light');
+})();
+</script>
+<style>
+:root{--bg:#f3f6fa;--panel:#fff;--panel2:#eef3f8;--ink:#152739;--muted:#506479;--line:#d3deea;--accent:#0f6a9d;--accent2:#007f85;--on-accent:#fff;--warn:#8f4f06;--warnbg:#fff6e8;--danger:#a53339;--shadow:0 9px 27px rgba(20,45,65,.07);color-scheme:light}
+[data-theme="dark"]{--bg:#0c1624;--panel:#162436;--panel2:#203246;--ink:#eef6fd;--muted:#abbfd0;--line:#355067;--accent:#5cbbec;--accent2:#49d3c9;--on-accent:#0c1624;--warn:#ffbf68;--warnbg:#33260f;--danger:#ff9292;--shadow:0 9px 25px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ----- 잠금 화면 ----- */
+html.gm-unlocked #authGate{display:none}
+html:not(.gm-unlocked) #portal{display:none}
+.auth-gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:22px calc(18px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));background:radial-gradient(circle at 85% 8%,rgba(40,144,193,.13),transparent 33%),radial-gradient(circle at 3% 90%,rgba(30,145,126,.13),transparent 40%),var(--bg)}
+.auth-panel{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:0 25px 80px rgba(10,31,53,.09);padding:clamp(24px,6vw,42px)}
+.auth-top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.auth-top strong{display:block;font-size:1.12rem;letter-spacing:-.02em}
+.auth-top span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+.auth-eyebrow{font-weight:800;letter-spacing:.1em;color:var(--accent);font-size:.75rem;margin-bottom:10px}
+.auth-panel h1{font-size:clamp(1.6rem,7vw,2rem);line-height:1.25;letter-spacing:-.04em;margin-bottom:12px}
+.auth-description{font-size:.94rem;line-height:1.65;color:var(--muted);margin-bottom:24px}
+.auth-label{display:block;font-weight:750;font-size:.94rem;margin-bottom:9px}
+.auth-input-wrap{display:flex;align-items:center;background:var(--panel2);border:1.5px solid var(--line);border-radius:13px;overflow:hidden;transition:border-color .15s}
+.auth-input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(20,115,169,.22)}
+.auth-input-wrap input{flex:1;min-width:0;background:transparent;border:0;padding:16px 14px;font-size:1.12rem;outline:0}
+.auth-toggle{border:0;background:transparent;min-height:56px;min-width:56px;padding:0 15px;font-weight:700;color:var(--accent);white-space:nowrap}
+.auth-caps{color:var(--warn);font-size:.84rem;font-weight:650;margin-top:8px}
+.auth-options{margin:14px 0 6px}
+.auth-options label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:var(--muted);font-size:.94rem}
+.auth-options input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.auth-error{min-height:24px;color:var(--danger);font-size:.88rem;font-weight:650;margin:4px 0 8px}
+.auth-submit{background:var(--accent);color:var(--on-accent);border:0;border-radius:13px;width:100%;font-size:1.06rem;font-weight:780;min-height:56px}
+.auth-submit:disabled{opacity:.6;cursor:progress}
+.auth-note{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:.8rem;color:var(--muted);line-height:1.65}
+.auth-note strong{color:var(--ink)}
+.shake{animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ----- 통합 홈 ----- */
+.wrap{max-width:1060px;margin:0 auto;padding:20px calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+header .titles{flex:1;min-width:0}
+.logo{flex:none;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);display:grid;place-items:center;font-size:28px}
+.meta{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(1.35rem,4.2vw,1.9rem);line-height:1.25;letter-spacing:-.02em}
+h1 small{font-size:.8rem;font-weight:650;color:var(--muted);margin-left:.3em;white-space:nowrap}
+.lock{flex:none;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700;font-size:.9rem}
+.lead{color:var(--muted);margin:10px 0 18px;max-width:46rem}
+.resume{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;margin-bottom:16px;border:1.5px solid var(--accent);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+.resume small{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+.resume b{color:var(--accent);font-size:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-width:0}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.05em;color:var(--accent)}
+.card h2{font-size:1.22rem;line-height:1.35}
+.card p{color:var(--muted);font-size:.94rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.tag.new{border-color:var(--accent);color:var(--accent)}
+.open{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:13px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.04rem;text-decoration:none;margin-top:auto}
+.open:hover{filter:brightness(1.08)}
+.open.alt{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:650;line-height:1.35}
+.links a:hover{border-color:var(--accent)}
+.links a b{color:var(--accent);font-weight:800;font-size:.75rem;white-space:nowrap}
+.notice{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--warnbg);border-radius:11px;padding:11px 14px;font-size:.9rem;line-height:1.6}
+code{font:.88em ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+section.info{margin-top:18px}
+section.info h2{font-size:1.06rem;margin-bottom:8px}
+section.info ul{margin:0;padding-left:1.2rem;color:var(--muted);font-size:.94rem}
+section.info li{margin:5px 0}
+section.info li strong{color:var(--ink)}
+details.info{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 16px}
+details.info summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:750;cursor:pointer;list-style:none}
+details.info summary::-webkit-details-marker{display:none}
+details.info summary::after{content:'＋';color:var(--accent);font-weight:800}
+details.info[open] summary::after{content:'－'}
+details.info ul{margin:0 0 14px;padding-left:1.2rem;color:var(--muted);font-size:.94rem}
+details.info li{margin:5px 0}
+details.info li strong{color:var(--ink)}
+footer{margin-top:28px;color:var(--muted);font-size:.8rem;text-align:center}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.card{padding:16px}.wrap{padding-top:14px}.lock span{display:none}}
+@media (max-width:360px){.links{grid-template-columns:1fr}.logo{width:44px;height:44px;font-size:23px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{#authGate,.lock,.resume{display:none!important}}
+</style>
+</head>
+<body>
+<noscript><div style="max-width:520px;margin:15vh auto;padding:24px;font:16px/1.6 system-ui,sans-serif">이 사이트는 브라우저 안에서만 계산하는 프로그램이라 JavaScript 가 필요합니다. 브라우저 설정에서 JavaScript 를 켠 뒤 다시 열어 주십시오.</div></noscript>
+
+<div id="authGate" class="auth-gate">
+ <div class="auth-panel" id="authPanel">
+  <div class="auth-top"><div class="logo" aria-hidden="true">☢</div><div><strong>RadContam Lab</strong><span>Radiological Contamination Workbench · v__VERSION__</span></div></div>
+  <div class="auth-eyebrow">사용자 확인</div>
+  <h1>비밀번호를 입력하고<br>시작하세요.</h1>
+  <p class="auth-description">표면오염·공기시료 계측 계산기와 지침서를 한곳에서 엽니다. 확인된 사용자만 사용할 수 있습니다.</p>
+  <form id="authForm" autocomplete="on" novalidate>
+   <label class="auth-label" for="authPassword">접속 비밀번호</label>
+   <div class="auth-input-wrap"><input id="authPassword" type="password" placeholder="비밀번호 입력" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="authError"><button type="button" class="auth-toggle" id="authShow" aria-pressed="false" aria-label="비밀번호 표시">표시</button></div>
+   <p id="authCaps" class="auth-caps" hidden>Caps Lock 이 켜져 있습니다.</p>
+   <div class="auth-options"><label><input id="authRemember" type="checkbox">이 기기에서 7일간 유지</label></div>
+   <p id="authError" class="auth-error" role="alert" aria-live="polite"></p>
+   <button class="auth-submit" id="authSubmit" type="submit">확인하고 시작 →</button>
+  </form>
+  <div class="auth-note"><strong>안내:</strong> 일반 방문자를 걸러 내는 간단한 접근 제한입니다. 정적 사이트의 파일 자체를 암호화하는 보안 기능은 아니므로 기밀 자료나 실측 개인정보는 올리지 마십시오. 한 번 확인하면 이 탭에서는 계산기·안내서로 넘어갈 때 다시 묻지 않습니다.</div>
+ </div>
+</div>
+
+<div id="portal" class="wrap">
+ <header>
+  <div class="logo" aria-hidden="true">☢</div>
+  <div class="titles"><div class="meta">Radiological Contamination Workbench</div><h1 id="homeTitle" tabindex="-1">RadContam Lab <small>v__VERSION__</small></h1></div>
+  <button class="lock" id="btnLock" type="button" aria-label="잠금 — 비밀번호 화면으로 돌아가기">🔒 <span>잠금</span></button>
+ </header>
+ <p class="lead">표면오염·공기시료 계측값을 계산하는 <strong>GM Frisker Lab</strong>과 <strong>피부 표면오염 지침서 노트 + 시뮬레이터</strong>를 한곳에서 엽니다. 설치 없이 브라우저에서 동작하며 입력값은 외부로 전송되지 않습니다.</p>
+
+ <a id="resume" class="resume" href="lab/index.html" hidden><span><small>지난번에 쓰던 화면</small><span id="resumeName">계산 대시보드</span> 이어서 열기</span><b aria-hidden="true">→</b></a>
+
+ <main class="grid">
+  <article class="card" aria-labelledby="labTitle">
+   <div class="eyebrow">01 · 계측 계산기</div>
+   <h2 id="labTitle">GM Frisker Lab v__VERSION__</h2>
+   <p>GM 계수율에서 방사능·표면오염도·검출한계·불확도·공기 중 농도까지 단계별로 계산하고 보고서로 내보냅니다.</p>
+   <div class="tags"><span class="tag new">v__VERSION__ · 가독성·모바일 개선</span><span class="tag">오프라인 동작</span><span class="tag">홈 화면에 추가 가능</span></div>
+   <div class="links">
+    <a href="lab/index.html#main">계산 대시보드 <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#iso7503">ISO 7503 표면오염 <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#air">공기시료 P·G·I <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#mda">MDA · 검출한계 <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#converter">방사선 단위 변환 <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#scenario">오염 시나리오 <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#spatial">다지점 오염지도 <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#uncertainty">불확도 · Monte Carlo <span aria-hidden="true">›</span></a>
+    <a href="lab/index.html#report">보고서 · 내보내기 <span aria-hidden="true">›</span></a>
+    <a href="lab/manual.html">수식·근거 안내서 <span aria-hidden="true">›</span></a>
+   </div>
+   <a class="open" href="lab/index.html">계산기 열기 →</a>
+  </article>
+
+  <article class="card" aria-labelledby="guideTitle">
+   <div class="eyebrow">02 · 지침서 · 시뮬레이터</div>
+   <h2 id="guideTitle">피부 표면오염 지침서 노트 + 시뮬레이터</h2>
+   <p>내용 전체가 암호화되어 있는 자료입니다. <strong>지침서 전용 비밀번호</strong>를 넣으면 이 브라우저 안에서만 풀립니다. 첫 화면의 접속 비밀번호와는 별개입니다.</p>
+   <div class="tags"><span class="tag">암호화 · 전용 비밀번호</span><span class="tag">https 또는 로컬 서버 필요</span></div>
+   <div id="fileNotice" class="notice" hidden><strong>지금은 파일을 직접 연 상태(file://)입니다.</strong> 지침서는 이 방식으로 열리지 않습니다. 이 폴더에서 <code>sh tools/serve.sh</code> 를 실행한 뒤 <code>http://localhost:8080/</code> 으로 접속하거나, 배포된 https 주소를 사용하십시오. 계산기는 지금 상태로도 동작합니다.</div>
+   <p>지침서를 닫을 때는 브라우저의 뒤로 가기로 이 화면에 돌아옵니다.</p>
+   <a class="open alt" href="guide/">지침서 열기 🔒</a>
+  </article>
+ </main>
+
+ <section class="info" aria-labelledby="newTitle">
+  <h2 id="newTitle">v__VERSION__에서 달라진 점</h2>
+  <ul>
+   <li><strong>첫 화면 사용자 확인</strong> — 비밀번호를 한 번 확인하면 계산기와 안내서까지 그대로 이어집니다.</li>
+   <li><strong>가독성</strong> — 모든 글자를 12px 이상으로 올리고, 어두운 테마에서 보이지 않던 글자와 버튼을 고쳤습니다. 글자 크기 설정이 화면 전체에 적용됩니다.</li>
+   <li><strong>모바일 조작</strong> — 버튼·입력칸을 손가락 크기(44px 이상)로 맞추고, 입력할 때 화면이 확대되던 문제와 그래프 위에서 스크롤이 막히던 문제를 고쳤습니다.</li>
+   <li><strong>편의 기능</strong> — 뒤로 가기로 이전 화면 복귀, 결과 숫자를 눌러 복사, 자판의 ‘다음’으로 입력칸 이동, 화면별 결과 요약 띠, 오프라인 사용.</li>
+  </ul>
+ </section>
+
+ <details class="info">
+  <summary>휴대폰 홈 화면에 추가하기 · 오프라인 사용</summary>
+  <ul>
+   <li><strong>iPhone · iPad (Safari)</strong> — 공유 버튼 → ‘홈 화면에 추가’.</li>
+   <li><strong>Android (Chrome)</strong> — 메뉴(⋮) → ‘홈 화면에 추가’ 또는 ‘앱 설치’.</li>
+   <li>한 번 접속한 뒤에는 통신이 끊겨도 통합 홈·계산기·안내서가 열립니다. 지침서는 용량이 커서 오프라인 저장 대상이 아닙니다.</li>
+  </ul>
+ </details>
+
+ <section class="info" aria-labelledby="cautionTitle">
+  <h2 id="cautionTitle">사용 전 확인</h2>
+  <ul>
+   <li>계산 결과는 <strong>교육·연구용 조건부 추정</strong>입니다. 교정성적서와 품질보증 없이 반출·제염 종료·규제 판정의 근거로 쓸 수 없습니다.</li>
+   <li>ISO 7503은 설비·시설·용기 표면이 대상이며 <strong>피부·의류 오염에는 적용되지 않습니다.</strong> 피부 오염은 지침서 자료를 따르십시오.</li>
+   <li>접속 비밀번호는 편의용 화면 잠금입니다. 실측 자료나 개인정보는 저장소에 올리지 마십시오.</li>
+  </ul>
+ </section>
+
+ <footer>RadContam Lab v__VERSION__ · GM Frisker Lab v__VERSION__ + 피부 표면오염 지침서 노트 · __DATE__</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var DIGEST = '__SHA256__', FALLBACK = '__FNV__', SALT = 'gm-frisker-mobile-v12|';
+  var SESSION = 'gm-frisker-mobile-auth-session-v12', TRUSTED = 'gm-frisker-mobile-auth-remember-v12', REMEMBER_MS = 7 * 24 * 60 * 60 * 1000;
+  var el = document.documentElement, $ = function (id) { return document.getElementById(id); };
+  function storage(which) { try { return window[which]; } catch (e) { return null; } }
+  function setItem(s, k, v) { try { if (s) s.setItem(k, v); } catch (e) {} }
+  function removeItem(s, k) { try { if (s) s.removeItem(k); } catch (e) {} }
+  function fnv(text) { var n = 2166136261 >>> 0; for (var i = 0; i < text.length; i++) n = Math.imul(n ^ text.charCodeAt(i), 16777619) >>> 0; return ('0000000' + n.toString(16)).slice(-8); }
+  /* 계산기(lab/index.html)의 잠금과 같은 방식·같은 저장 키를 쓴다 → 한 번 확인하면 서로 통한다. */
+  function digest(pwd) {
+    var text = SALT + pwd;
+    if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve('offline:' + fnv(text));
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); });
+  }
+  var pw = $('authPassword'), err = $('authError'), btn = $('authSubmit');
+  function showHome(focus) {
+    el.classList.add('gm-unlocked'); pw.value = ''; err.textContent = '';
+    if (focus) { window.scrollTo(0, 0); try { $('homeTitle').focus({ preventScroll: true }); } catch (e) {} }
+  }
+  $('authForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!pw.value) { err.textContent = '비밀번호를 입력해 주세요.'; pw.focus(); return; }
+    btn.disabled = true; btn.textContent = '확인 중…';
+    digest(pw.value).then(function (d) {
+      if (d === DIGEST || d === 'offline:' + FALLBACK) {
+        setItem(storage('sessionStorage'), SESSION, DIGEST);
+        if ($('authRemember').checked) setItem(storage('localStorage'), TRUSTED, JSON.stringify({ digest: DIGEST, until: Date.now() + REMEMBER_MS }));
+        else removeItem(storage('localStorage'), TRUSTED);
+        showHome(true);
+      } else {
+        err.textContent = '비밀번호가 올바르지 않습니다. 다시 입력해 주세요.';
+        pw.value = ''; pw.focus();
+        var panel = $('authPanel'); panel.classList.remove('shake'); void panel.offsetWidth; panel.classList.add('shake');
+      }
+    }, function (x) { err.textContent = '확인 중 오류가 났습니다: ' + (x && x.message || x); }).then(function () { btn.disabled = false; btn.textContent = '확인하고 시작 →'; });
+  });
+  $('authShow').addEventListener('click', function () {
+    var show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
+    this.textContent = show ? '숨김' : '표시'; this.setAttribute('aria-pressed', String(show)); this.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시'); pw.focus();
+  });
+  function caps(e) { if (e.getModifierState) $('authCaps').hidden = !e.getModifierState('CapsLock'); }
+  pw.addEventListener('keydown', caps); pw.addEventListener('keyup', caps); pw.addEventListener('blur', function () { $('authCaps').hidden = true; });
+  pw.addEventListener('input', function () { err.textContent = ''; });
+  $('btnLock').addEventListener('click', function () {
+    removeItem(storage('sessionStorage'), SESSION); removeItem(storage('localStorage'), TRUSTED);
+    el.classList.remove('gm-unlocked'); window.scrollTo(0, 0); pw.focus();
+  });
+  // 다른 탭에서 잠그면(저장 키가 지워지면) 이 탭도 잠근다
+  window.addEventListener('storage', function (e) { if (e.key === TRUSTED && !e.newValue) { var ok = false; try { ok = sessionStorage.getItem(SESSION) === DIGEST; } catch (x) {} if (!ok) el.classList.remove('gm-unlocked'); } });
+  if (!el.classList.contains('gm-unlocked') && window.matchMedia && matchMedia('(hover:hover)').matches) pw.focus(); // 터치 기기에서는 자판이 갑자기 뜨지 않게 자동 포커스를 하지 않는다
+
+  if (location.protocol === 'file:') $('fileNotice').hidden = false;
+  // 지난번에 쓰던 화면 이어서 열기
+  var NAMES = { mda: 'MDA · 검출한계', converter: '방사선 단위 변환', scenario: '오염 시나리오', spatial: '다지점 오염지도', uncertainty: '불확도 · Monte Carlo', calibration: '교정 · 핵종', iso7503: 'ISO 7503 표면오염', air: '공기시료 P·G·I', report: '보고서 · 내보내기', guide: '수식 · 사용 안내' };
+  try { var last = localStorage.getItem('rc21-last-view'); if (last && NAMES[last]) { $('resume').href = 'lab/index.html#' + last; $('resumeName').textContent = NAMES[last]; $('resume').hidden = false; } } catch (e) {}
+  // 브라우저 주소창 색 · 시스템 테마 변경 따라가기
+  function paint() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', getComputedStyle(el).getPropertyValue('--panel').trim() || '#ffffff'); }
+  paint();
+  if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme:dark)'); var onScheme = function () { var t = 'system'; try { var p = JSON.parse(localStorage.getItem('gm-lab-prefs-v11') || 'null'); if (p && p.theme) t = p.theme; } catch (e) {} if (t === 'system') { el.setAttribute('data-theme', mq.matches ? 'dark' : 'light'); paint(); } }; if (mq.addEventListener) mq.addEventListener('change', onScheme); }
+  // 뒤로 가기로 돌아왔을 때(bfcache) 잠금 상태를 다시 확인한다
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return; var ok = false;
+    try { ok = sessionStorage.getItem(SESSION) === DIGEST; if (!ok) { var r = JSON.parse(localStorage.getItem(TRUSTED) || 'null'); ok = !!(r && r.digest === DIGEST && r.until > Date.now()); } } catch (x) {}
+    el.classList.toggle('gm-unlocked', ok);
+  });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+})();
+</script>
+</body>
+</html>

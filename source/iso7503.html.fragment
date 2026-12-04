@@ -1,0 +1,89 @@
+<section id="view-iso7503" class="view" aria-label="ISO 7503 표면오염 평가">
+ <div class="air-hero"><div><div class="kicker">11 / ISO 7503 SURFACE CONTAMINATION · v2.0</div><h2>표면오염 평가 <span class="air-beta">직접법 · 간접법(스미어)</span></h2><p>계수율 → 교정인자 → Bq/cm². 결정임계값·검출한계·포함구간을 함께 계산하고 기준값과 비교합니다.</p></div>
+ <div class="air-header-action"><a class="btn" href="manual.html#iso7503" target="_blank" rel="noopener">ⓘ 산출 수식</a><button id="isoReportJump" class="btn primary" type="button">보고서·출력</button></div></div>
+ <div class="air-toolbar no-print" role="group" aria-label="표면오염 평가 단계 이동"><button type="button" data-iso-jump="iso-setup">① 조건</button><button type="button" data-iso-jump="iso-direct">② 직접법</button><button type="button" data-iso-jump="iso-wipe">③ 간접법</button><button type="button" data-iso-jump="iso-results">④ 결과</button><button type="button" data-iso-jump="iso-export">⑤ 출력</button></div>
+ <div id="isoWarn" class="air-banner" role="status">교육용 예제값이 입력되어 있습니다.</div>
+ <div class="air-kpis" aria-live="polite"><div><span>직접법 · 총 표면오염</span><strong id="isoKDirect">—</strong><small id="isoKDirectSub">고착성 + 제거성</small></div><div><span>간접법 · 제거성 오염</span><strong id="isoKWipe">—</strong><small id="isoKWipeSub">스미어 시료</small></div><div><span>판정</span><strong id="isoKVerdict">—</strong><small id="isoKVerdictSub">결정임계값 기준</small></div></div>
+
+ <div class="air-card" id="iso-setup"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 01 · MEASUREMENT SETUP</div><h3>측정 대상과 평가 조건</h3><p>대상 표면·핵종·평가 방법을 정합니다. ISO 7503은 설비·시설·용기 표면이 대상이며 피부·의류 오염에는 적용되지 않습니다.</p></div><button type="button" class="btn mini" id="isoPreset">예제 초기화</button></div>
+ <div class="air-form">
+ <label>시료·측정 ID<input data-iso="sampleId" maxlength="80" placeholder="예: SC-2026-001"></label>
+ <label>측정 위치<input data-iso="location" maxlength="100" placeholder="예: 작업대 A 상판"></label>
+ <label>표면 재질·상태<input data-iso="surface" maxlength="100" placeholder="예: 스테인리스 · 평활 · 건조"></label>
+ <label>대상 핵종 / 분류<input data-iso="nuclide" maxlength="80" placeholder="예: Co-60 (가정)"></label>
+ <label>방사선 종류<select data-iso="radiation" id="isoRadiation"><option value="beta-high">β · E_max ≥ 0.4 MeV</option><option value="beta-mid">β · 0.15 ~ 0.4 MeV</option><option value="beta-low">β · E_max &lt; 0.15 MeV</option><option value="alpha">α</option><option value="photon">광자 (X·γ)</option></select></label>
+ <label>판정 기준 (선택, Bq/cm²)<input data-iso="limit" type="number" step="any" min="0" placeholder="법규치 자동 선택 안 함"></label>
+ </div>
+ <div class="iso-methods"><label class="air-consent"><input type="checkbox" data-iso="useDirect"> 직접법 사용 (표면오염 감시기)</label><label class="air-consent"><input type="checkbox" data-iso="useWipe"> 간접법 사용 (스미어 시료 계수)</label></div>
+ <details class="air-advanced"><summary>고급: 오류 확률 α · β, 포함구간 1−γ</summary><div class="air-form">
+ <label>제1종 오류 확률 α (%)<input data-iso="alpha" type="number" step="any" min="0" max="50"></label>
+ <label>제2종 오류 확률 β (%)<input data-iso="beta" type="number" step="any" min="0" max="50"></label>
+ <label>포함구간 밖 확률 γ (%)<input data-iso="gamma" type="number" step="any" min="0" max="100"></label>
+ </div><p class="air-note">기본값 α = β = 5 % (k = 1.645), γ = 5 % (95 % 포함구간). 결정임계값은 α, 검출한계는 α와 β, 포함구간은 γ에 따라 달라집니다.</p></details></div>
+
+ <div class="air-card" id="iso-direct"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 02 · DIRECT METHOD</div><h3>직접법 — 표면오염 감시기 계수</h3><p>a = (r_g − r_0) / (ε_i · W · ε_s). 고착성과 제거성 오염을 함께 측정합니다.</p></div><button type="button" id="isoCopyFromGM" class="btn mini">계산 탭 GM 계수값 가져오기</button></div>
+ <div class="air-form" data-iso-block="direct">
+ <label>계수 입력 방식<select data-iso="direct.entryMode"><option value="cpm">계수율 cpm</option><option value="cps">계수율 cps</option><option value="counts">원시계수 counts</option></select></label>
+ <label>시료 총계수 <span class="iso-unit" data-iso-unit="direct"></span><input data-iso="direct.gross" type="number" step="any" min="0"></label>
+ <label>배경계수 <span class="iso-unit" data-iso-unit="direct"></span><input data-iso="direct.background" type="number" step="any" min="0"></label>
+ <label>시료 계수시간 t_g (s)<input data-iso="direct.tg" type="number" step="any" min="0"></label>
+ <label>배경 계수시간 t_0 (s)<input data-iso="direct.tb" type="number" step="any" min="0"></label>
+ <label>응답 입력 방식<select data-iso="direct.respMode"><option value="factors">ε_i · W · ε_s 로 입력</option><option value="calfactor">교정인자 C(A) 직접 입력</option></select></label>
+ <label data-iso-show="direct.factors">기기효율 ε_i (%)<input data-iso="direct.effI" type="number" step="any" min="0" max="100"></label>
+ <label data-iso-show="direct.factors">검출창 면적 W (cm²)<input data-iso="direct.W" type="number" step="any" min="0"></label>
+ <label data-iso-show="direct.factors">선원효율 ε_s<input data-iso="direct.effS" type="number" step="any" min="0" max="2"></label>
+ <label data-iso-show="direct.calfactor">교정인자 C(A) ((Bq/cm²)/s⁻¹)<input data-iso="direct.calC" type="number" step="any" min="0"></label>
+ </div>
+ <div class="air-quickstrip" data-iso-show="direct.factors" style="margin-top:12px"><button type="button" data-iso-effs="direct:0.5">ε_s = 0.5 · β ≥ 0.4 MeV</button><button type="button" data-iso-effs="direct:0.25">ε_s = 0.25 · β 0.15~0.4 MeV, α</button></div>
+ <details class="air-advanced"><summary>불확도 입력</summary><div class="air-form">
+ <label data-iso-show="direct.factors">ε_i 상대 표준불확도 (%)<input data-iso="direct.uEffI" type="number" step="any" min="0" max="100"></label>
+ <label data-iso-show="direct.factors">ε_s 상대 표준불확도 (%)<input data-iso="direct.uEffS" type="number" step="any" min="0" max="100"></label>
+ <label data-iso-show="direct.calfactor">C(A) 상대 표준불확도 (%)<input data-iso="direct.uC" type="number" step="any" min="0" max="100"></label>
+ </div><p class="air-note">ε_i는 표면방출률(2π)이 인증된 기준선원으로 정한 기기효율, ε_s는 표면방출률 ÷ 방사능입니다. 0.5·0.25는 핵종별 값을 모를 때의 보수적 기본값이므로 불확도를 0으로 두어도 됩니다.</p></details>
+ <details class="air-advanced"><summary>기준선원으로 ε_i 구하기 (교정 도우미)</summary><div class="air-form">
+ <label>계수율 단위<select data-iso="cal.unit"><option value="cps">cps</option><option value="cpm">cpm</option></select></label>
+ <label>기준선원 총계수율<input data-iso="cal.gross" type="number" step="any" min="0"></label>
+ <label>배경계수율<input data-iso="cal.background" type="number" step="any" min="0"></label>
+ <label>표면방출률 q_2π (s⁻¹)<input data-iso="cal.emission" type="number" step="any" min="0" placeholder="교정성적서 값"></label>
+ <label>선원 유효면적 (cm², 선택)<input data-iso="cal.area" type="number" step="any" min="0" placeholder="창보다 클 때만"></label>
+ </div><div id="isoCalResult" class="air-formula">기준선원 계수율과 표면방출률을 입력하면 ε_i를 계산합니다.</div><button type="button" class="btn mini" id="isoCalApply">계산한 ε_i를 직접법에 적용</button><p class="air-note">선원 유효면적이 검출창보다 크면 창 아래 방출률만 쓰도록 q_2π × W / S_선원 으로 보정합니다. 교정 거리·기하학은 실제 측정과 같아야 합니다.</p></details></div>
+
+ <div class="air-card" id="iso-wipe"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 03 · INDIRECT METHOD (WIPE TEST)</div><h3>간접법 — 스미어 시료 계수</h3><p>a_r = (r_g − r_0) / (ε_i · F · S · ε_s). 제거성(비고착성) 오염만 평가합니다.</p></div></div>
+ <div class="air-form" data-iso-block="wipe">
+ <label>계수 입력 방식<select data-iso="wipe.entryMode"><option value="cpm">계수율 cpm</option><option value="cps">계수율 cps</option><option value="counts">원시계수 counts</option></select></label>
+ <label>스미어 총계수 <span class="iso-unit" data-iso-unit="wipe"></span><input data-iso="wipe.gross" type="number" step="any" min="0"></label>
+ <label>배경계수 <span class="iso-unit" data-iso-unit="wipe"></span><input data-iso="wipe.background" type="number" step="any" min="0"></label>
+ <label>시료 계수시간 t_g (s)<input data-iso="wipe.tg" type="number" step="any" min="0"></label>
+ <label>배경 계수시간 t_0 (s)<input data-iso="wipe.tb" type="number" step="any" min="0"></label>
+ <label>계수기 효율 ε_i (%)<input data-iso="wipe.effI" type="number" step="any" min="0" max="100"></label>
+ <label>선원효율 ε_s<input data-iso="wipe.effS" type="number" step="any" min="0" max="2"></label>
+ <label>제거인자 F (%)<input data-iso="wipe.F" type="number" step="any" min="0" max="100"></label>
+ <label>문지른 면적 S (cm²)<input data-iso="wipe.S" type="number" step="any" min="0"></label>
+ </div>
+ <div class="air-quickstrip" style="margin-top:12px"><button type="button" data-iso-effs="wipe:0.5">ε_s = 0.5</button><button type="button" data-iso-effs="wipe:0.25">ε_s = 0.25</button><button type="button" data-iso-wipe="F10">F = 10 % (기본)</button><button type="button" data-iso-wipe="S100">S = 100 cm²</button></div>
+ <details class="air-advanced"><summary>불확도 입력</summary><div class="air-form">
+ <label>ε_i 상대 표준불확도 (%)<input data-iso="wipe.uEffI" type="number" step="any" min="0" max="100"></label>
+ <label>ε_s 상대 표준불확도 (%)<input data-iso="wipe.uEffS" type="number" step="any" min="0" max="100"></label>
+ <label>F 상대 표준불확도 (%)<input data-iso="wipe.uF" type="number" step="any" min="0" max="100"></label>
+ <label>S 상대 표준불확도 (%)<input data-iso="wipe.uS" type="number" step="any" min="0" max="100"></label>
+ </div><p class="air-note">스미어 계수기의 ε_i는 스미어 시료와 같은 기하학에서 교정한 값이어야 하며, 직접법 감시기의 값과 다를 수 있습니다.</p></details></div>
+
+ <div class="air-card" id="iso-results"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 04 · RESULTS & CHARACTERISTIC LIMITS</div><h3>표면오염도 · 특성한계 · 판정</h3><p>측정값 a, 결정임계값 a*, 검출한계 a#, 포함구간과 최선추정값을 구분해 표시합니다.</p></div><div><button id="isoCopySummary" type="button" class="btn mini">결과 복사</button></div></div>
+ <div class="air-form" style="margin-bottom:14px"><label>표시 단위<select data-iso="outputUnit"><option value="Bq/cm2">Bq/cm²</option><option value="Bq/m2">Bq/m²</option><option value="kBq/m2">kBq/m²</option><option value="Bq/100cm2">Bq/100 cm²</option><option value="dpm/100cm2">dpm/100 cm²</option><option value="pCi/100cm2">pCi/100 cm²</option><option value="uCi/cm2">μCi/cm²</option></select></label><label>표시 유효숫자<select data-iso="digits"><option value="3">3자리</option><option value="4">4자리</option><option value="5">5자리</option><option value="6">6자리</option><option value="8">8자리</option></select></label></div>
+ <div id="isoResultCards" class="air-resultgrid iso-resultgrid"></div>
+ <div id="isoCombined"></div>
+ <details class="air-advanced" open><summary>수식 계산 단계 · 입력 → 중간 결과 → 최종 결과</summary><div id="isoSteps" class="air-steps"></div></details>
+ <details class="air-advanced"><summary>직접법 · 간접법 비교표</summary><div id="isoComparison" class="tbl-wrap"></div></details>
+ <details class="air-advanced"><summary>피부 오염 참고 환산 (ISO 7503 범위 밖 · 사용자 계수)</summary><div class="air-form">
+ <label>피부선량률 환산계수 ((μSv/h)/(Bq/cm²))<input data-iso="skin.coef" type="number" step="any" min="0" placeholder="핵종별 문헌값 직접 입력"></label>
+ <label>오염 지속시간 (h)<input data-iso="skin.hours" type="number" step="any" min="0"></label>
+ </div><div id="isoSkin" class="air-formula">환산계수와 지속시간을 입력하면 직접법 최선추정값으로 피부 등가선량을 어림합니다.</div><p class="air-note">환산계수는 프로그램에 내장되어 있지 않습니다. 핵종·평균 면적·피부 깊이가 맞는 문헌값을 직접 입력하십시오. 피부 오염 측정에는 피부용 교정과 절차가 따로 필요하며 이 값은 참고용 어림입니다.</p></details>
+ </div>
+
+ <div class="air-card" id="iso-export"><div class="air-cardhead"><div><div class="air-eyebrow">STEP 05 · DOCUMENT & EXPORT</div><h3>보고서 · 결과 보관</h3><p>입력 조건, 중간 계산, 특성한계, 주의사항을 함께 내보냅니다.</p></div></div>
+ <div class="air-exportgrid"><button id="isoPdf" class="air-exportbtn" type="button"><strong>PDF</strong><small>인쇄 → PDF로 저장</small></button><button id="isoPng" class="air-exportbtn" type="button"><strong>PNG</strong><small>결과 요약 이미지</small></button><button id="isoCsv" class="air-exportbtn" type="button"><strong>CSV</strong><small>단계별 수치 포함</small></button><button id="isoJson" class="air-exportbtn" type="button"><strong>JSON</strong><small>입력·결과 백업</small></button><button id="isoMd" class="air-exportbtn" type="button"><strong>MD</strong><small>보고서 형식</small></button><button id="isoCopy" class="air-exportbtn" type="button"><strong>복사</strong><small>전체 텍스트</small></button><button id="isoShare" class="air-exportbtn" type="button"><strong>공유</strong><small>지원 모바일 브라우저</small></button><button id="isoToConverter" class="air-exportbtn" type="button"><strong>단위 변환</strong><small>변환 탭 열기</small></button></div>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0"><label class="air-consent"><input type="checkbox" data-iso="remember" id="isoRemember">이 기기에 자동 저장(기본 꺼짐)</label><button class="btn mini" id="isoForget" type="button">저장된 표면오염 데이터 삭제</button></div>
+ <div class="air-form"><label>JSON 프로젝트 불러오기<input id="isoImport" type="file" accept=".json,application/json"></label><label>보고서 작성자·기기<input data-iso="operator" maxlength="120" placeholder="작성자 / 감시기 / 교정번호"></label></div>
+ <div class="air-banner light"><strong>적용 한계:</strong> ISO 7503·ISO 11929의 개념을 따른 독립 구현이며 규격 적합성을 인증하지 않습니다. 교정성적서·품질보증·승인 절차 없이 반출·제염 종료·규제 판정의 단독 근거로 쓰지 마십시오.</div>
+ </div>
+</section>

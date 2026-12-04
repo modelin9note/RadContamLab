@@ -1,0 +1,779 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f6a9d'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white'%3E%E2%98%A2%3C/text%3E%3C/svg%3E"><title>GM Frisker Lab 2.1 · 수식·근거 안내서</title><style>
+:root{--bg:#f3f6fa;--paper:#fff;--ink:#173045;--muted:#5a7183;--line:#d9e4ed;--accent:#107caa;--soft:#e9f5fb;--fontsize:17px}body.dark{--bg:#0d1a28;--paper:#15283a;--ink:#f2f8fd;--muted:#acc2d6;--line:#39536a;--accent:#7bd4ff;--soft:#1d3b52;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:var(--fontsize);line-height:1.73}button,input{font:inherit}.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}.top-inner{max-width:1240px;margin:auto;display:flex;align-items:center;gap:9px;justify-content:space-between;padding:9px 14px;flex-wrap:wrap}.brand{font-size:.93rem;font-weight:850}.top-actions{display:flex;align-items:center;gap:7px}.top-actions button,.top-actions a{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:43px;text-decoration:none;font-size:.82rem;font-weight:730}.layout{display:grid;grid-template-columns:225px minmax(0,1fr);max-width:1240px;margin:auto;gap:20px;padding:18px}main{min-width:0;max-width:100%;overflow-wrap:anywhere}.toc{position:sticky;top:77px;align-self:start;max-height:calc(100vh - 95px);overflow:auto;background:var(--paper);padding:14px;border:1px solid var(--line);border-radius:12px}.toc strong{display:block;padding-bottom:8px}.toc a{display:block;color:var(--muted);text-decoration:none;font-size:.8rem;padding:7px 9px;border-radius:7px}.toc a:hover,.toc a:focus{color:var(--ink);background:var(--soft)}.content{background:var(--paper);padding:clamp(17px,3vw,35px);border:1px solid var(--line);border-radius:16px;min-width:0;overflow-wrap:anywhere}.content h1{font-size:1.66rem;line-height:1.32;letter-spacing:-.035em}.content h2{font-size:1.28rem;letter-spacing:-.02em;border-top:1px solid var(--line);padding-top:22px;margin-top:30px;scroll-margin-top:80px}.content h3{font-size:1.05rem;margin-top:25px;scroll-margin-top:80px}.content a{color:var(--accent);overflow-wrap:anywhere}.content p,.content ul,.content ol{margin:11px 0 15px}.content blockquote{margin:12px 0;padding:13px 17px;border-left:4px solid var(--accent);background:var(--soft);border-radius:8px}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:2px 4px;border-radius:4px}.content pre{padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:10px;max-width:100%;overflow:auto;font-size:.87rem;line-height:1.65}.content pre code{background:none;padding:0}.content table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;font-size:.85rem}.content th,.content td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.content th{background:var(--soft)}.content h2,.content h3{position:relative}.mobile-toc{display:none}.search{width:100%;max-width:420px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 12px;border-radius:9px;font-size:16px;min-height:43px}.search-result{font-size:.78rem;color:var(--muted);padding:8px 0}.signin[hidden]{display:none!important}.signin{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}.signbox{width:min(420px,100%);background:var(--paper);padding:27px;border:1px solid var(--line);border-radius:17px;box-shadow:0 9px 36px #0001}.signbox label{display:block;margin:17px 0 7px}.signbox input{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);width:100%;min-height:48px;font-size:16px}.signbox button{border:0;background:#137cad;color:#fff;padding:12px;width:100%;margin-top:13px;min-height:48px;border-radius:10px;font-weight:700}.signbox small{color:var(--muted);display:block;margin-top:12px;line-height:1.6}.signbox [role="alert"]{color:#bb3737;font-size:.83rem}body.locked .top,body.locked .layout{visibility:hidden}.mobile-toc summary{cursor:pointer;padding:12px;font-weight:750}.mobile-toc a{display:inline-block;padding:8px 11px;color:var(--accent);font-size:.82rem}.mobile-toc details{border:1px solid var(--line);border-radius:10px;background:var(--paper)}footer{font-size:.8rem;color:var(--muted);text-align:center;padding:25px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}.toc{display:none}.mobile-toc{display:block;margin-bottom:12px}.content{padding:18px}.content h1{font-size:1.35rem}.top-inner{padding:9px 12px}.top-actions button,.top-actions a{font-size:.78rem;min-height:44px}.content pre{font-size:.78rem}.brand{font-size:.85rem}}@media print{.top,.toc,.mobile-toc,.signin{display:none!important}.layout{display:block;padding:0}.content{border:0;padding:0}body{background:white;color:black}.content a{color:black}}
+</style><style id="rc21manual">@media(max-width:820px){.top-actions button,.top-actions a{min-width:44px;min-height:44px}}pre,table{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}</style><style>.airguide h1{font-size:1.5rem;line-height:1.4}.airguide h2{font-size:1.18rem;margin-top:25px}.airguide p,.airguide li{line-height:1.7}.airguide pre{overflow:auto;padding:12px;border-radius:9px;background:var(--soft);white-space:pre}.airguide table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.airguide th,.airguide td{border:1px solid var(--line);padding:8px;min-width:115px}.airguide blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--soft)}.airguide code{overflow-wrap:anywhere}.airguide h3{margin-top:15px}@media(max-width:500px){.airguide{padding:11px!important}.airguide h1{font-size:1.18rem}}</style></head><body class="locked"><div class="signin" id="manualGate"><form class="signbox" id="manualLogin"><div style="font-size:.78rem;color:#137cad;font-weight:800">GM FRISKER LAB · METHODS v2.1</div><h1 style="font-size:1.42rem;line-height:1.3;margin:10px 0">수식·근거 안내서</h1><p>앱과 동일한 간단 비밀번호 확인이 필요합니다.</p><label for="manualPassword">접속 비밀번호</label><input id="manualPassword" type="password" required autocomplete="current-password" placeholder="비밀번호 입력"><p role="alert" id="manualError"></p><button type="submit">안내서 열기</button><small>GitHub Pages 정적 파일의 클라이언트 비밀번호는 보안 인증이 아니며 누구나 우회할 수 있습니다.</small></form></div><header class="top"><div class="top-inner"><div class="brand">GM Frisker Lab · v2.1 방법 안내서</div><div class="top-actions"><a href="index.html">← 계산기로 돌아가기</a><a href="../index.html">⌂ 통합 홈</a><button id="guideTheme" type="button">🌙 테마</button><button id="textMinus" type="button">A−</button><button id="textPlus" type="button">A+</button><button id="printGuide" type="button">인쇄</button></div></div></header><div class="layout"><nav class="toc"><strong>목차 · 바로가기</strong><a href="#quick">1. 사용 가이드</a><a href="#counts">2. 계수율·방사능</a><a href="#countstats">3. 계수통계</a><a href="#mda">4~6. MDA·Poisson</a><a href="#scan">7. 스캔 민감도</a><a href="#spatial">8. 오염형상</a><a href="#inversion">9. 공간 역산</a><a href="#uncertainty">10~12. 불확도</a><a href="#units">13. 단위 변환</a><a href="#validation">14~16. 검증·출처</a><a href="#air">17. Air Sampler P/G/I</a><a href="#iso7503">18. ISO 7503 표면오염</a></nav><main><div class="mobile-toc"><details><summary>☰ 안내서 목차 열기</summary><a href="#quick">1. 사용 가이드</a><a href="#counts">2. 계수율·방사능</a><a href="#countstats">3. 계수통계</a><a href="#mda">4~6. MDA·Poisson</a><a href="#scan">7. 스캔 민감도</a><a href="#spatial">8. 오염형상</a><a href="#inversion">9. 공간 역산</a><a href="#uncertainty">10~12. 불확도</a><a href="#units">13. 단위 변환</a><a href="#validation">14~16. 검증·출처</a><a href="#air">17. Air Sampler P/G/I</a><a href="#iso7503">18. ISO 7503 표면오염</a></details></div><div class="content" id="guideContent"><div><input class="search" id="guideSearch" placeholder="안내서에서 찾아보기 (예: MDA, Poisson)" aria-label="안내서 텍스트 검색"><div class="search-result" id="searchResult">검색어가 포함된 항목 수를 안내합니다.</div></div><h1>GM Frisker Lab v1.4 — 계산 수식·물리 모델·통계·근거 안내서</h1>
+<blockquote>
+<p><strong>목적:</strong> GM-Frisker 계수자료를 이용한 방사능·표면오염도 계산, MDA/MDC, 시나리오/공간역산, 불확도와 모델 진단을 교육·연구 목적으로 수행한다. 실제 측정기·핵종·매질·거리·교정·품질보증이 검증되지 않은 결과는 법적 적합성·반출·제염 종료의 단독 근거로 사용할 수 없다.</p>
+<p><strong>버전:</strong> 1.5 / 2026-11-29. 이 문서는 개념 설명 및 구현 수식의 출처 안내다. 표준 원문을 대체하거나 ISO 규격 적합성을 보증하지 않는다.</p>
+</blockquote>
+<p><a id="quick"></a></p>
+<h2>1. 1분 사용 가이드</h2>
+<ol>
+<li>웹에서 <code>index.html</code> 열기 → 접속 비밀번호 입력(편의용 화면 잠금이며 정적 페이지 자체를 보호하지는 않음).</li>
+<li><strong>계산</strong> 탭: 측정기 총계수율·배경계수율, 총/배경 계수시간, 교정 유효응답 <code>K</code>, 오염면적을 확인한다. 가급적 <strong>원시 counts</strong> 입력 및 실측 확인을 사용한다.</li>
+<li><strong>MDA</strong> 탭: 계측조건별 정지계측 MDA/MDC, 목표 검출능력에 필요한 시간, <strong>2표본 Poisson</strong> 모델, <strong>스캔 근사</strong>를 구분해 본다.</li>
+<li><strong>시나리오</strong> 탭: 점·면·집중·2점 오염형상 예제를 고르고, 지도에서 프로브 위치를 이동하며 예상 계수율 변화를 확인한다.</li>
+<li><strong>공간분석</strong> 탭: 3×3/5×5 <strong>모의 자료</strong>를 생성하거나 CSV로 측정점을 불러와 단일 hotspot 또는 36셀 비음수 역산을 실행한다. 잔차와 해의 비고유성 경고를 확인한다.</li>
+<li><strong>불확도</strong> 탭: 계수통계·응답계수·면적·배경 변동을 입력하고 95% 정규근사와 모델 반복(Monte Carlo)의 차이를 확인한다.</li>
+<li><strong>변환</strong> 탭은 물리량이 같은 단위끼리 환산하며, cpm→Bq는 반드시 별도 유효응답을 지정한다.</li>
+</ol>
+<h3>메인 예제의 입력과 출력</h3>
+<table>
+<thead>
+<tr>
+  <th>변수</th>
+  <th style="text-align:right">설정</th>
+  <th>해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>총계수율</td>
+  <td style="text-align:right">180 cpm</td>
+  <td><strong>배경 포함</strong></td>
+</tr>
+<tr>
+  <td>배경계수율</td>
+  <td style="text-align:right">60 cpm</td>
+  <td>독립 측정이라고 가정</td>
+</tr>
+<tr>
+  <td>총·배경 계수시간</td>
+  <td style="text-align:right">각 60 s</td>
+  <td>비율과 분산 계산에 필요</td>
+</tr>
+<tr>
+  <td>유효응답 K</td>
+  <td style="text-align:right">0.2 cps/Bq</td>
+  <td>해당 핵종·기하·재질에 유효하다는 가정</td>
+</tr>
+<tr>
+  <td>오염면적 S</td>
+  <td style="text-align:right">15.5 cm²</td>
+  <td>프로브 창 면적과 <strong>동일하다는 가정은 아님</strong></td>
+</tr>
+<tr>
+  <td>순계수율</td>
+  <td style="text-align:right">2 cps</td>
+  <td>(180−60)/60</td>
+</tr>
+<tr>
+  <td>방사능</td>
+  <td style="text-align:right">10 Bq</td>
+  <td>2/0.2</td>
+</tr>
+<tr>
+  <td>평균 표면오염도</td>
+  <td style="text-align:right">0.645161 Bq/cm²</td>
+  <td>10/15.5</td>
+</tr>
+<tr>
+  <td>동일시간 근사 MDA</td>
+  <td style="text-align:right">약 3.252 Bq</td>
+  <td>아래 5장 참고</td>
+</tr>
+</tbody>
+</table>
+<p><strong>중요:</strong> 10 Bq와 0.5 Bq/cm²를 동시에 사용하려면 오염면적이 20 cm²여야 한다. 입력 표에 표시된 15.5 cm²로 계산하면 0.645 Bq/cm²가 된다.</p>
+<p><a id="counts"></a></p>
+<h2>2. GM 계수율과 방사능의 관계</h2>
+<p>독립된 총계수와 배경계수를 <code>N_g</code>, <code>N_b</code>, 각각 계수시간을 <code>t_g</code>, <code>t_b</code>라고 하면</p>
+<pre><code class="language-text">r_g = N_g / t_g                   [cps]
+r_b = N_b / t_b                   [cps]
+r_net = r_g − r_b                [cps]
+A_hat = r_net / K                [Bq]
+a_s,hat = A_hat / S              [Bq/cm²]
+</code></pre>
+<ul>
+<li><code>K</code>는 cps/Bq 단위의 <strong>유효응답</strong>이다. 별도의 기기효율과 선원효율의 곱으로 산출했으면 그 조건과 교정의 유효성을 확인해야 한다.</li>
+<li><code>S</code>는 산출 대상 오염 <strong>평가면적</strong>이고 <code>15.5 cm²</code>의 검출기 창 면적을 무조건 대입할 수 없다.</li>
+<li><strong>음의 순계수</strong>는 측정통계상 가능하므로 보존해야 한다. 표현상 물리 방사능 0 이상 표시와 음의 통계 추정치를 혼동하지 않는다.</li>
+<li>총계수율 <code>3.0 cps</code>가 순계수율 <code>2.0 cps</code>로 바뀌려면 배경 <code>1.0 cps</code>를 차감해야 한다.</li>
+</ul>
+<h3>효율 중복 보정을 피하려면</h3>
+<p><code>ε_i</code>와 <code>ε_s</code>가 서로 구분된 적절한 독립 성분이며 단일 방출률에 대한 모델을 적용하는 경우 <code>K ≈ ε_i ε_s × 방출확률 등</code>을 사용할 수 있다. <strong>이미 직접 교정된 <code>K</code>에 별도로 효율을 다시 곱하지 않는다.</strong> 실제 베타/알파 검출효율은 핵종, 방출강도, 표면상태, 거리, 검출창, 감도변화에 좌우된다.</p>
+<p><a id="countstats"></a></p>
+<h2>3. 계수통계와 실제 측정시간</h2>
+<p>Poisson 계수 <code>N ∼ Poisson(λt)</code>는 평균과 분산이 동일한 모형이다. 독립 계수를 가정하면</p>
+<pre><code class="language-text">Var(r_net) = Var(N_g/t_g) + Var(N_b/t_b)
+           ≈ N_g/t_g² + N_b/t_b²
+u_stat(A_hat) = sqrt(N_g/t_g² + N_b/t_b²) / K
+</code></pre>
+<p>예를 들어 <code>N_g=180</code>, <code>N_b=60</code>, <code>t_g=t_b=60 s</code>이면</p>
+<pre><code class="language-text">u(r_net) = sqrt(180/60² + 60/60²) = 0.258199 cps
+u_stat(A) = 0.258199 / 0.2 = 1.2910 Bq
+u_stat(a_s) = 1.2910 / 15.5 = 0.08329 Bq/cm²
+</code></pre>
+<p>기기에 표시된 <code>cpm</code>이 실제 원시계수와 반드시 일치하지는 않는다. 계기시정수·평활화·롤링 평균·dead time·오버로드 등이 있으면 위 Poisson 모델 적용성이 제한된다. <strong>원시 계수와 실제 시간, 독립적인 배경계수</strong>를 확보하는 것이 바람직하다.</p>
+<p><a id="mda"></a></p>
+<h2>4. Lc, Ld, MDA, MDC: 서로 다른 통계 개념</h2>
+<table>
+<thead>
+<tr>
+  <th>항목</th>
+  <th>표기</th>
+  <th>의미</th>
+  <th>사용 시점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>결정임계값</td>
+  <td>Lc 또는 y*</td>
+  <td>현재 관측 계수가 배경 가설을 초과한다고 판단하는 기준</td>
+  <td>관측 후 <strong>검출 판정</strong></td>
+</tr>
+<tr>
+  <td>검출한계</td>
+  <td>Ld 또는 y#</td>
+  <td>미검출 위험 β를 통제하며 탐지할 수 있는 참 신호 수준</td>
+  <td>방법 <strong>사전 설계·능력</strong></td>
+</tr>
+<tr>
+  <td>최소검출가능방사능</td>
+  <td>MDA</td>
+  <td>Ld를 유효응답과 시간으로 나눈 방사능</td>
+  <td>방법 민감도</td>
+</tr>
+<tr>
+  <td>최소검출가능오염도</td>
+  <td>MDC</td>
+  <td>MDA를 타당한 평가면적으로 나눈 평균 표면오염도</td>
+  <td>면적별 민감도</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">MDA = Ld / (K t_g)                 [Bq]
+MDC = MDA / S                      [Bq/cm²]
+</code></pre>
+<p><strong>MDA는 개별 관측값의 검출 판정선이 아니다.</strong> 계수 판정은 Lc 또는 해당 모델의 정확 검정 p값으로 한다. 또한 MDA보다 낮은 실제 방사능도 일정 확률로 검출될 수 있다. ISO 11929는 결정임계값·검출한계·포함구간의 체계를 다루지만, 여기 제시한 모든 근사 수식이 ISO의 정식 계산절차와 동일하다는 의미는 아니다.</p>
+<h2>5. 정지계측 MDA 대표 근사: Currie/NUREG와 일반화</h2>
+<p>총·배경 계수시간이 <strong>같고</strong>, 평균 배경 계수 <code>B = r_b × t</code>일 때 자주 쓰는 5%/5% 근사:</p>
+<pre><code class="language-text">Lc ≈ 1.645 sqrt(2B)                 [net counts, approx]
+Ld ≈ 3 + 4.65 sqrt(B)               [net counts, approximate NUREG/Currie convention]
+MDA ≈ [3 + 4.65 sqrt(B)] / (K t)     [Bq]
+</code></pre>
+<p>입력 예제에서는 <code>B=1 cps × 60 s=60 counts</code>이므로</p>
+<pre><code class="language-text">Ld = 3 + 4.65 sqrt(60) ≈ 39.019 counts
+MDA = 39.019 / (0.2 × 60) ≈ 3.2516 Bq
+MDC = 3.2516 / 15.5 ≈ 0.2098 Bq/cm²
+</code></pre>
+<p>서로 다른 계수시간에서 배경 변동을 반영하는 근사의 기초분산은</p>
+<pre><code class="language-text">V0 = (r_b t_g) [1 + (t_g/t_b)]          [counts²]
+Lc ≈ z_(1−α) sqrt(V0)                  [net counts]
+</code></pre>
+<p>v1.3의 <code>3+3.29√V0</code> 방식 및 신호분산을 반영한 정규모델은 서로 다른 근사이므로 반드시 모델명을 확인한다. 본 프로그램의 5%/5% 고정 근사 선택 시 α·β 사용자 입력을 적용하지 않는다. 특히 배경 계수가 작으면 이산 Poisson 접근과 차이가 커진다.</p>
+<h2>6. 저계수율 — 두 종류의 Poisson 계산을 구분하기</h2>
+<h3>6.1 배경 <strong>평균을 완벽히 아는</strong> 1표본 Poisson 모델</h3>
+<p>미리 정확히 알려진 배경 기대계수 <code>B</code>에 대해 정수 검출 경계 <code>c</code>를 설정한다.</p>
+<pre><code class="language-text">c = smallest integer such that P(N_g &gt;= c | mean=B) &lt;= α
+Find signal Ld such that P(N_g &gt;= c | mean=B+Ld) &gt;= 1−β
+MDA = Ld / (K t_g)
+</code></pre>
+<p>배경 평균이 독립 계수측정으로 추정됐다면 이 근사는 그 불확도를 누락한다.</p>
+<h3>6.2 배경을 독립적으로 측정하는 <strong>2표본 Poisson</strong> 고급 모델</h3>
+<p>총계수 <code>N_g</code>와 배경 <code>N_b</code>를 각각 Poisson으로 가정하고, 배경만 존재하는 귀무가설 <code>H0: λ_g=λ_b</code>에서는 총계수 <code>N=N_g+N_b</code>로 조건부화한다.</p>
+<pre><code class="language-text">N_g | (N_g+N_b=n), H0 ~ Binomial(n, p0)
+p0 = t_g / (t_g + t_b)
+p_value = P[Binomial(N_g+N_b, p0) &gt;= N_g]
+</code></pre>
+<p>각 배경계수 <code>j</code>에서 가장 작은 총계수 임계값 <code>c(j)</code>를 찾고, 사전에 가정한 배경 기대계수 <code>μ_b=r_b t_b</code>의 Poisson 분포를 사용해 탐지확률을 산출한다.</p>
+<pre><code class="language-text">P_detect(A) = Sum_j P(N_b=j | μ_b) × P(N_g&gt;=c(j) | r_b t_g + A K t_g)
+MDA_exact = smallest A ≥ 0 such that P_detect(A) ≥ 1−β
+</code></pre>
+<p>이 경우 α 제어는 조건부 검정을 통해 달성되며 실제 오검출률은 이산성 때문에 α보다 작을 수 있다. 계산은 <strong>배경 기대계수(총·배경) 각각 70 이하</strong>에서만 제공한다. 이 방식은 연구·교육용 구현이며 ISO 11929의 모든 요구조건을 직접 구현한 것으로 주장하지 않는다. 모형은 일정·독립 배경, Poisson 적합성 및 교정 유효성을 가정한다.</p>
+<p><strong>예시:</strong> <code>t_g=t_b=60s</code>, <code>r_b=1cps</code>, <code>K=0.2cps/Bq</code>, <code>α=β=5%</code>일 때 2표본 정확 모델은 약 <strong>3.55 Bq</strong>의 MDA를 줄 수 있으며, 동일 예제의 <code>3.25 Bq</code> 근사와 차이가 생긴다. 정확 결과는 실행한 계산 및 반올림 설정을 따른다.</p>
+<p><a id="scan"></a></p>
+<h2>7. 스캔 MDC — 정지계측과 물리적으로 다른 문제</h2>
+<p>현장에서 프로브를 이동할 때 오염물 위에 머무르는 유효시간, 감도함수, 시정수, 스캔속도, 관찰자의 판단이 중요해진다. v1.4는 <strong>사용자 지정 <code>d′</code>와 <code>K_scan</code>을 사용하는 교육용 민감도 근사</strong>를 제공한다.</p>
+<pre><code class="language-text">τ = scan_width / scan_speed                 [s]
+b_τ = r_b × τ                               [counts]
+MDCR_net ≈ d′ sqrt(b_τ)                    [net counts, normal approximation]
+MDA_scan,approx = MDCR_net / (K_scan τ)     [Bq]
+MDC_scan,approx = MDA_scan,approx / S       [Bq/cm²]
+</code></pre>
+<p>입력 예제 <code>r_b=1cps</code>, <code>scan_width=5 cm</code>, <code>scan_speed=3 cm/s</code>, <code>K_scan=0.2 cps/Bq</code>, <code>d′=2.32</code>, <code>S=15.5 cm²</code>이면 <code>τ=1.667s</code>, <code>b_τ=1.667counts</code>, <code>MDA≈8.99Bq</code>, <code>MDC≈0.580Bq/cm²</code>이다. <strong>배경 기대계수가 5 미만인 이 예제는 정규 근사의 정확성이 떨어진다.</strong> 결과는 교육용 민감도 설명에 한정한다.</p>
+<p>이 프로그램은 다음을 <strong>모형화하지 않는다:</strong> 실제 기기 시정수, 경보로직, 관찰자 피로/인지, 모션 블러, 프로브-표면 간 거리의 공간변화, 여러 핵종의 비율과 차폐, 정확한 NUREG-1507 스캔 MDC 절차. NUREG-1507과 ORISE 계산기의 상세 스캔 모델을 참조해 별도 현장 검증해야 한다.</p>
+<p><a id="spatial"></a></p>
+<h2>8. 오염형상·표면재질·검출기의 정방향 모델</h2>
+<p>실제 오염이 연속적이면 검출기 응답의 정방향모델은 다음 적분식으로 나타낼 수 있다.</p>
+<pre><code class="language-text">r_net(x_p,y_p) = ∬ a(x,y) × k(x,y ; x_p,y_p,E,material,d) dx dy
+</code></pre>
+<ul>
+<li><code>a(x,y)</code>: 실제 방사능 면밀도 Bq/cm²</li>
+<li><code>k(...)</code>: 해당 위치의 단위 방사능에 대한 검출 감도, 표면효율·핵종·거리·각도·검출창을 포함한 응답함수</li>
+<li><code>x_p,y_p</code>: 검출기 중심 위치</li>
+</ul>
+<p>v1.4의 교육용 장에서는 감도커널을</p>
+<pre><code class="language-text">k_rel(Δx,Δy) = exp( −(Δx² + Δy²) / (2σ_k²) )
+r_net,pred = K × F × Sum_j [ A_j × k_rel(x_j−x_p,y_j−y_p) ]
+</code></pre>
+<p>와 같이 단순화한다. <strong>이 커널은 임의의 가정</strong>이며 실제 판케이크 GM 검출기의 물리학적 응답함수를 대체하지 않는다. <code>F</code>는 사용자가 정의한 상대응답 보정값이며, 철재·플라스틱·피부·의류라고 선택해도 프로그램이 신뢰 가능한 보정값을 자동 생성하지 않는다.</p>
+<p>사용자가 바꿀 수 있는 시나리오는 점오염, 균일 면오염, 중심이 집중된 가우시안 hotspot, 2개 오염원의 혼합이다. 2D 지도의 활동도 분포는 정규화되어 총 방사능이 입력값과 일치하도록 구성한다. 지도에서 위치를 선택하거나 x방향 횡단 프로파일을 보면 오염 위치와 최대계수 위치가 반드시 일치하지 않을 수 있음을 확인할 수 있다.</p>
+<h3>피부·의류 주의</h3>
+<p><strong>ISO 7503-1:2016은 피부·의류·이동성 물질을 적용범위에서 제외한다.</strong> 피부의 땀·피지, 의류 섬유 사이 오염, 랩핑, 창 앞 공기층 등의 영향을 고려하지 않은 효율을 그대로 적용하는 것은 부적절하다. 피부·의류 시나리오는 통상적인 표면오염 교정값의 타당성을 검토하는 <strong>교육용 비교</strong>다.</p>
+<p><a id="inversion"></a></p>
+<h2>9. 다지점 공간 역산, 식별성, 잔차</h2>
+<p>측정위치가 <code>i=1,…,m</code>, 격자 오염변수가 <code>j=1,…,n</code>이면 다음 선형 방정식을 생각할 수 있다.</p>
+<pre><code class="language-text">y_i = r_i,gross − r_i,background = Sum_j H_ij A_j + ε_i
+H_ij = K F × kernel(source cell j, probe location i)
+</code></pre>
+<p>기존 엔진의 두 옵션은 <strong>단일 hotspot 모델</strong>(위치 x,y와 A 추정) 또는 <strong>36셀 비음수 정규화 모델</strong>이다.</p>
+<pre><code class="language-text">Minimize_A&gt;=0 [ ||H A − y||² + λ ||A||² ]
+</code></pre>
+<p>이는 엄밀한 Poisson 최대우도 추정과 다르며 가정한 정규화 λ와 커널σ에 민감하다. 관측점 9개로 36개 격자 활동도를 유일하게 복원할 수 없다는 사실은 잔차가 낮더라도 변하지 않는다. 시뮬레이터는 다음 진단을 제공한다.</p>
+<pre><code class="language-text">Residual_i = measured_gross_cpm_i − predicted_gross_cpm_i
+RMSE = sqrt[ Sum_i Residual_i² / m ]
+MAE  = Sum_i |Residual_i| / m
+R²   = 1 − SSE / SST   (SST&gt;0인 경우)
+</code></pre>
+<p><strong>주의:</strong> R²는 학습자료에 대한 기술통계이며 위치·활동도 추정의 신뢰수준 또는 불확도를 뜻하지 않는다. 교정커널 오차·위치 측정오차·스캔시간 누락·비균일 배경을 반영하지 않는다. 모의점은 단순 격자 기대값 또는 Poisson 모의 계수로 생성하며, 실제 측정값으로 위장하지 않는다.</p>
+<p><a id="uncertainty"></a></p>
+<h2>10. 측정불확도 예산: GUM 선형화 모델</h2>
+<p>오염도 <code>a = (r_g−r_b)/(K S)</code>에 대해, 오차요인의 독립성을 일부 완화하고 응답 <code>K</code>와 면적 <code>S</code>의 상대 표준불확도에 상관계수 <code>ρ</code>를 적용한다.</p>
+<pre><code class="language-text">u_count(a) = sqrt(r_g/t_g + r_b/t_b) / (K S)
+u_K(a)     = |a| × u_rel(K)
+u_S(a)     = |a| × u_rel(S)
+u_drift(a) = u_drift,cpm / (60 K S)
+
+u_c²(a) ≈ u_count² + u_K² + u_S² + u_drift² + 2ρ u_K u_S
+U_95,normal ≈ 1.96 × u_c(a)
+</code></pre>
+<p><code>K</code>와 <code>S</code> 모두 분모로 존재하므로 두 민감도계수는 음수이며, <strong>ρ가 양수이면 분산 공분산항은 양수</strong>다. <code>ρ&lt;0</code>인 경우 일부 변동이 상쇄될 수 있지만 실제 공분산에 대한 교정 근거가 필요하다.</p>
+<p>기존 독립모델에서 표면오염도의 계수통계 표준불확도는 약 <code>0.08329 Bq/cm²</code>이며, <code>u_rel(K)=15%</code>, <code>u_rel(S)=0%</code>라면</p>
+<pre><code class="language-text">u_K(a) = 0.645161 × 0.15 = 0.096774 Bq/cm²
+u_c(a) ≈ sqrt(0.08329² + 0.096774²) = 0.1277 Bq/cm²
+95% 정규근사 ≈ 0.6452 ± 1.96×0.1277 Bq/cm²
+</code></pre>
+<p>95% <em>정규근사 구간</em>이 실제 규제기준 적합성의 95% 확률을 의미하지는 않는다. 편의상 산출한 k=1.96 근사는 소계수·높은 상대 불확도·경계값 근처에서는 적절하지 않을 수 있다.</p>
+<h2>11. 독립 Poisson 원시계수의 보수적 구간</h2>
+<p>확인된 원시계수에 한하여, 각각의 Poisson 평균을 Garwood 신뢰구간으로 평가하고 보수적인 동시구간을 적용한다.</p>
+<pre><code class="language-text">Poisson mean lower(N) = 0.5 χ²_(2N, α_each/2), if N&gt;0; else 0
+Poisson mean upper(N) = 0.5 χ²_(2(N+1), 1−α_each/2)
+</code></pre>
+<p>전체 약 95% 커버리지를 보장하려면 두 계수 평균에 대해 각각 97.5% 양측 구간을 사용하고 Bonferroni 하한을 적용한다(독립성은 Poisson 모델에 포함). 총/배경의 단위시간 평균 구간을 뺀 뒤 K로 나눈다. 이 방법은 <strong>K와 S를 정확히 안다는 조건부</strong>이며, 교정·거리·재질오차를 포함하지 않는다. 배경 추정치가 상대적으로 크면 하한이 음수일 수 있다.</p>
+<h2>12. Monte Carlo 분포전파 — 사후확률과의 구분</h2>
+<ol>
+<li>관찰된 총/배경계수율을 각각 Poisson 평균의 plug-in 추정값으로 사용하여 반복 계수자료를 생성한다.</li>
+<li>유효응답 <code>K</code>와 면적 <code>S</code>는 <strong>양수 로그정규 분포</strong>로 변동시킨다. 두 로그정규 변수의 정상표준 잠재변수에 지정한 상관 <code>ρ</code>를 적용한다.</li>
+<li>배경변동을 정규분포로 추가하고 음수 배경은 0으로 제한한다.</li>
+<li>반복마다 <code>a=(N_g/t_g−N_b/t_b)/(K S)</code>를 계산하여 2.5%, 50%, 97.5% 분위수를 표시한다.</li>
+</ol>
+<p><strong>중요:</strong> 이는 관측계수를 평균으로 대입한 <strong>모수적 재표집/모형 반복 분포</strong>이지, 방사능 참값의 베이지안 사후분포가 아니다. 기준 초과 표본의 비율은 <strong>모형 반복 초과분율</strong>이며 실제 <code>P(오염도 &gt; 기준 | 측정)</code> 또는 규제상 합격/불합격 확률이 아니다. <code>N_g &gt;30</code> 등의 큰 평균에서는 경량 Poisson 샘플러가 정규근사 난수를 사용하는 것을 유의한다.</p>
+<p><a id="units"></a></p>
+<h2>13. 핵종·단위 변환과 모델의 분리</h2>
+<p>SI/비SI 예제:</p>
+<pre><code class="language-text">1 Bq = 1 disintegration/s
+1 Ci = 3.7×10¹⁰ Bq (exact conventional conversion)
+1 Gy = 100 rad
+1 Sv = 100 rem
+1 cps = 60 cpm
+1 Bq/cm² = 10000 Bq/m²
+1 Bq/cm² = 6000 dpm/100cm²
+</code></pre>
+<p>Gy와 Sv는 정의가 서로 다른 물리량이다. <code>Sv=Gy×상수</code>라는 무조건 변환은 성립하지 않으며 입자 종류·조직가중치 등 모델이 필요하다. <code>cpm→Bq</code> 역시 핵종·방출률·계기·효율·기하조건에 따라 별도의 교정 응답이 필요하다.</p>
+<p><a id="validation"></a></p>
+<h2>14. 내장 검증과 실제 검증의 차이</h2>
+<ul>
+<li><strong>수학적 단위시험:</strong> 기본 계수환산, MDA 계산, Poisson 꼬리확률, 정확 2표본 검출력, 보수적 계수구간, 모의 공간역산, 단위 환산을 검사한다.</li>
+<li><strong>브라우저 기능시험:</strong> 비밀번호 확인, 360/390px 모바일 메뉴, 계산값 갱신, 가상격자·잔차표, 가이드 링크, 데이터 내보내기를 검사한다.</li>
+<li><strong>미완료 검증:</strong> 실제 GM 팬케이크 교정표와의 비교, 핵종·재질·거리·검출기 시정수별 검증, 현장별 스캔 검출한계 확증, 공식 ISO 11929/7503 조항별 검증, 인체피부 측정 효율의 실험 평가.</li>
+</ul>
+<h3>실무 QA 체크리스트</h3>
+<ul>
+<li>사용자가 입력한 <code>K</code>는 실제 핵종/에너지/기하조건에서 확인되었는가?</li>
+<li>배경 계수율과 총계수율은 동일한 검출기 조건이고 각 원시계수 및 시간이 확인되는가?</li>
+<li>배경 변동, 검출기 시정수, dead time, 계측기 경보 설정은 평가되었는가?</li>
+<li><code>S</code>가 실제 평가면적인가, 검출기 창 면적과 혼동되지 않았는가?</li>
+<li>점·면·피부·의류 조건에 따라 검출효율 변화가 보정되었는가?</li>
+<li>정지계측 MDA와 스캔 MDC를 올바로 구분했는가?</li>
+<li>기준값의 법규 출처·적용대상·면적 평균화 규칙이 확인되었는가?</li>
+<li>시뮬레이션 결과에 <strong>교육용</strong>/교정기록 상태를 명시했는가?</li>
+</ul>
+<h2>15. 주요 용어집</h2>
+<table>
+<thead>
+<tr>
+  <th>용어</th>
+  <th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Gross count</td>
+  <td>배경을 포함한 전체 계수</td>
+</tr>
+<tr>
+  <td>Net count rate</td>
+  <td>총계수율에서 배경계수율을 뺀 값</td>
+</tr>
+<tr>
+  <td>Bq</td>
+  <td>매초 붕괴 수로 정의한 방사능 단위</td>
+</tr>
+<tr>
+  <td>cps / cpm</td>
+  <td>초/분당 검출 계수율. Bq와 자동으로 동일하지 않음</td>
+</tr>
+<tr>
+  <td>K</td>
+  <td>해당 조건에서의 유효검출응답(cps/Bq)</td>
+</tr>
+<tr>
+  <td>Lc</td>
+  <td>배경가설을 기각할 관측 경계(결정임계값)</td>
+</tr>
+<tr>
+  <td>Ld</td>
+  <td>목표 검출력을 달성하기 위한 신호 검출한계</td>
+</tr>
+<tr>
+  <td>MDA / MDC</td>
+  <td>최소검출가능방사능 / 최소검출가능농도·오염도</td>
+</tr>
+<tr>
+  <td>d′</td>
+  <td>정한 오검출·검출성능에서 사용하는 검출성능 지수</td>
+</tr>
+<tr>
+  <td>Poisson</td>
+  <td>독립 사건 계수에 많이 사용하는 이산확률 모형</td>
+</tr>
+<tr>
+  <td>GUM</td>
+  <td>측정불확도 표현에 관한 국제 지침</td>
+</tr>
+<tr>
+  <td>Monte Carlo</td>
+  <td>난수 모의로 입력 분포를 결과에 전파하는 방법</td>
+</tr>
+<tr>
+  <td>NNLS</td>
+  <td>비음수 제약 최소제곱 적합</td>
+</tr>
+<tr>
+  <td>Regularization</td>
+  <td>적합의 불안정성을 줄이기 위한 추가 제약/벌점</td>
+</tr>
+<tr>
+  <td>RMSE</td>
+  <td>측정값과 모형예측값 사이 잔차의 제곱평균제곱근</td>
+</tr>
+<tr>
+  <td>식별성</td>
+  <td>서로 다른 오염분포를 관측자료로 구별할 수 있는 정도</td>
+</tr>
+</tbody>
+</table>
+<h2>16. 참고문헌 (공식·원문 링크)</h2>
+<ol>
+<li>U.S. NRC, <em>NUREG-1507 Revision 1</em> (2020), Minimum Detectable Concentrations with Typical Radiation Survey Instruments for Various Contaminants and Field Conditions. <a href="https://www.nrc.gov/regulations-legislation/nureg-series-publications/publications-prepared-by-nrc-staff/sr1507">https://www.nrc.gov/regulations-legislation/nureg-series-publications/publications-prepared-by-nrc-staff/sr1507</a></li>
+<li>ORISE / ORAU, <em>Structural Surface Scans — A Priori Scan MDC Calculator</em>. <a href="https://oriseapps.orau.gov/hpcalculator/Structure?action=Calculate&amp;controller=Home">https://oriseapps.orau.gov/hpcalculator/Structure?action=Calculate&amp;controller=Home</a></li>
+<li>ISO, <em>ISO 11929-1:2025</em>, Determination of characteristic limits — Elementary applications. <a href="https://www.iso.org/standard/90839.html">https://www.iso.org/standard/90839.html</a></li>
+<li>ISO, <em>ISO 7503-1:2016</em>, Measurement of radioactivity — Measurement and evaluation of surface contamination — General principles. <a href="https://www.iso.org/standard/60522.html">https://www.iso.org/standard/60522.html</a></li>
+<li>ISO, <em>ISO 7503-3:2016</em>, Apparatus calibration. <a href="https://www.iso.org/standard/61532.html">https://www.iso.org/standard/61532.html</a></li>
+<li>BIPM/JCGM, <em>JCGM 100:2008</em>, Guide to the expression of uncertainty in measurement (GUM). <a href="https://www.bipm.org/en/publications/guides">https://www.bipm.org/en/publications/guides</a></li>
+<li>BIPM/JCGM, <em>JCGM 101:2008</em>, Supplement 1: Propagation of distributions using a Monte Carlo method. <a href="https://www.bipm.org/en/doi/10.59161/jcgm101-2008">https://www.bipm.org/en/doi/10.59161/jcgm101-2008</a></li>
+<li>NIST, <em>Guide for the Use of the International System of Units (SI)</em>. <a href="https://www.nist.gov/pml/special-publication-811">https://www.nist.gov/pml/special-publication-811</a></li>
+</ol>
+<p><strong>주의:</strong> 표준 원문 유료 조항이나 특정 계산 조건을 프로그램이 임의로 재현했다고 주장하지 않는다. 출처는 방법론적 근거이며 본 프로그램은 연구·교육용 독립 구현이다.</p>
+</div><section class="airguide" style="margin-top:26px;padding:20px;border:2px solid var(--line);border-radius:14px;background:var(--paper)"><h1 id="air">GM Frisker Lab v1.5 — Air Sampler P·G·I 공기 중 방사능농도 분석 상세 안내서</h1>
+<p><strong>버전:</strong> 1.5 (2026-11-29)<br />
+<strong>목적:</strong> P/G/I 시료 계수 및 공기 중 방사능농도 역산의 물리적 가정·중간 계산·MDC·불확도·출력에 관한 설명.<br />
+<strong>적용 범위:</strong> 연구, 교육 및 내부 사전분석. 특정 기기 성능인증·교정증명·규제 적합성 판정은 수행하지 않는다.</p>
+<blockquote>
+<p><strong>중요:</strong> P/G/I는 설계상 <strong>P=particulate(입자상 필터)</strong>, <strong>G=gas sorbent(특정 기체 화학형용 흡착매질)</strong>, <strong>I=iodine sorbent(요오드 흡착필터/카트리지)</strong>로 정의한다. 현장에서 사용하는 실제 P/G/I 장치의 제조사 정의가 다르면 현장 매질 정의에 맞게 수정해야 한다. 특히 <strong>일반 흡착필터로 모든 기체 또는 희가스(Xe, Kr)를 포집한다고 가정하지 않는다.</strong></p>
+</blockquote>
+<h2>1. 데이터 흐름과 필요한 측정값</h2>
+<ol>
+<li>채취 유량 <code>Q</code>와 시간 <code>T_s</code> 또는 적산 체적 <code>V</code>를 입력한다.</li>
+<li>필터별 시료 총계수 <code>N_g</code>, 배경계수 <code>N_b</code>, 시료계수시간 <code>t_g</code>, 배경계수시간 <code>t_b</code>를 입력한다. 원시계수가 없을 때에만 총/배경 cpm 또는 cps를 사용한다.</li>
+<li>채취 매질과 대상 핵종을 확인한 뒤, 필터·핵종·기하학·기기 조합으로 교정된 유효응답계수 <code>K</code>(cps/Bq)를 입력한다.</li>
+<li>포집효율 <code>η_col</code>, 회수율 <code>η_rec</code>, 계수 시료분율 <code>f</code>, 시료반감기 및 채취 종료 후 지연시간을 입력한다.</li>
+<li>계수율 → 방사능 → 채취공기량에 대한 농도, 결정임계, 최소검출가능농도, 불확도를 계산한다.</li>
+<li>채널별 출처·불확도·포집 가정을 보고서에 남긴다. <strong>핵종은 총 GM 계수만으로 확인되지 않는다.</strong></li>
+</ol>
+<h2>2. 공기량 — 단위와 의미</h2>
+<p><strong>일정 유량:</strong></p>
+<pre><code class="language-text">V_actual [m³] = Q [m³/min] × T_s [min]
+Q[L/min] / 1000 = Q[m³/min]
+Q[CFM] × 0.028316846592 = Q[m³/min]
+</code></pre>
+<p><strong>예:</strong> 30 L/min × 30 min = 900 L = 0.9 m³.</p>
+<p><strong>적산 체적:</strong> 실제 체적을 직접 입력할 수 있다. 누설, 바이패스, 펌프 전·후단 유량 위치, 막힘으로 인한 유량변화 등을 확인해야 한다. 평균 유량과 적산 체적은 반드시 동일한 의미가 아니다. 유량이 시간에 따라 변하면 <code>V = ∫Q(t)dt</code>를 사용한다.</p>
+<p><strong>표준상태 기체 체적 (이상기체 근사):</strong></p>
+<pre><code class="language-text">V_ref = V_actual × (P_actual/P_ref) × (T_ref[K]/T_actual[K])
+T[K] = T[°C] + 273.15
+</code></pre>
+<p>절대압력 사용; 건조/습윤 기체 조건, 보정기 내장 여부, 표준상태 정의 확인. <strong>실제 m³당 농도와 표준 m³당 농도는 수치가 달라질 수 있다.</strong></p>
+<h2>3. GM 계수 — 총계수에서 순계수율까지</h2>
+<pre><code class="language-text">R_g = N_g/t_g                   [cps]
+R_b = N_b/t_b                   [cps]
+R_net = R_g − R_b               [cps]
+N_net,equiv = R_net × t_g       [counts]
+u(R_net) = sqrt(N_g/t_g² + N_b/t_b²) [cps]
+</code></pre>
+<p>원시계수는 정수이며 포아송 과정이라는 근사가 필요하다. cpm/cps의 소수값만 입력하는 경우 프로그램은 계수시간을 곱한 <strong>유효 계수</strong>를 통계 근사에 이용한다. 이를 실제 원시계수로 오인하면 안 된다.</p>
+<p><strong>예:</strong> 60초 시료 총계수 180, 60초 배경계수 60이면 <code>R_g=3.0 cps</code>, <code>R_b=1.0 cps</code>, <code>R_net=2.0 cps</code>, <code>u(R_net)=sqrt(180+60)/60≈0.25820 cps</code>.</p>
+<h2>4. GM 유효응답계수 K (cps/Bq)</h2>
+<pre><code class="language-text">R_net = K × A_counted
+A_counted = R_net/K
+</code></pre>
+<p>K는 <strong>방사능을 1 Bq 증가시켰을 때 해당 계측 조건에서 증가하는 순계수율</strong>이다. <code>K=0.2 cps/Bq</code>는 이상화된 조건에서 1 Bq당 0.2 cps를 의미한다. 특정 필터/핵종/검출거리/프로브 창/시료두께/자기흡수에 따라 값이 크게 달라진다. 기존 20% 효율은 계수 보정이 누락되지 않은 <strong>전체 유효응답</strong>이라는 조건에서만 K=0.20 cps/Bq로 해석한다.</p>
+<p>GM은 에너지분해능이 없어 혼합핵종에 단일 K를 적용할 때 심각한 편향이 생길 수 있다. P, G, I에 동일 K를 무비판적으로 적용하지 않는다. 특히 <strong>흡착 카트리지 두께와 위치</strong>는 GM 베타 검출효율을 현저히 낮출 수 있다. 요오드 흡착체에 대해서는 유효성 검증 없는 GM 수치 결과를 정량 핵종 분석으로 보지 않는다.</p>
+<h2>5. 방사성 붕괴 — 세 단계가 다른 이유</h2>
+<p>일정한 공기 중 농도와 유량, 단일 핵종, 시간에 따라 일정한 포집효율을 가정한다.</p>
+<p><strong>(a) 채취 중 붕괴:</strong> 채취 초기에 잡힌 핵종은 채취 종료까지 더 오래 붕괴한다.</p>
+<pre><code class="language-text">λ = ln(2)/T_1/2              [s^-1]
+F_s = (1−exp(−λ T_s))/(λ T_s)
+</code></pre>
+<p><strong>(b) 채취 종료에서 측정 시작까지 지연:</strong></p>
+<pre><code class="language-text">F_d = exp(−λ t_delay)
+</code></pre>
+<p><strong>(c) 측정 도중 붕괴:</strong> 관측하는 것은 측정 구간의 <strong>평균 계수율</strong>이다.</p>
+<pre><code class="language-text">F_c = (1−exp(−λ t_g))/(λ t_g)
+</code></pre>
+<p><code>λ→0</code>에서 <code>F_s=F_d=F_c=1</code>. 반감기 입력 <code>0</code>은 <strong>붕괴보정 끔</strong>을 뜻하며 안정핵종을 확정하는 뜻이 아니다. 큰 <code>λt</code>에서는 수치 정밀도를 위해 <code>expm1</code>을 이용한다.</p>
+<p><strong>주의:</strong> 자핵종 성장/방사평형, 복수 핵종, 화학 변화 또는 시간에 따른 농도 변화는 이 단일 지수붕괴 모델에 포함되지 않는다. 짧은 반감기·라돈/토론 자핵종의 경우 별도 핵종특이적 동역학 모델이 필요하다.</p>
+<h2>6. 공기 중 농도 역산의 전체 식</h2>
+<pre><code class="language-text">R_net = C_air · V · η_col · η_rec · f · F_s · F_d · F_c · K
+C_air [Bq/m³] = R_net / (V K η_col η_rec f F_s F_d F_c)
+</code></pre>
+<ul>
+<li><code>C_air</code>: 채취 구간의 <strong>시간가중 평균</strong>으로 해석 가능한 공기 중 농도(일정 유량 및 농도 가정에서 실제 평균).</li>
+<li><code>η_col</code>: 샘플링 라인 전달·필터 포집효율(정의와 교정경계를 명시).</li>
+<li><code>η_rec</code>: 필터 취급·전처리 이후 남은 시료의 유효 회수율.</li>
+<li><code>f</code>: 전체 포집시료 중 실제 계수된 비율(면적·분취 균일성 필요).</li>
+<li><code>F_s/F_d/F_c</code>: 각 구간의 붕괴계수.</li>
+</ul>
+<p><strong>상세 수치 예제 (실측값 아님):</strong></p>
+<pre><code class="language-text">Q = 30 L/min; T_s = 30 min    → V = 0.9 m³
+N_g = 180 counts / 60 s       → R_g = 3 cps
+N_b = 60 counts / 60 s        → R_b = 1 cps
+R_net = 2 cps
+K = 0.2 cps/Bq
+η_col = 0.90; η_rec=0.90; f=1.00
+F_s=F_d=F_c=1 (붕괴 보정 비활성)
+K_eff = 0.2 × .9 × .9 = 0.162 cps/Bq
+D = V × K_eff = .9 × .162 = 0.1458 cps·m³/Bq
+C_air = 2 / .1458 = 13.717421... Bq/m³
+A_counted = 2/.2 = 10 Bq
+A_equiv_before_collection = C_air × V = 12.345679... Bq
+</code></pre>
+<p><code>A_counted</code>는 검출기 관측 기하학에서 해석한 유효 계수 대상 방사능이다. 이것을 별도 보정 없이 전체 에어샘플의 방사능으로 부를 수 없다.</p>
+<h2>7. P, G, I 적용 해석</h2>
+<table>
+<thead>
+<tr>
+  <th>채널</th>
+  <th>대상</th>
+  <th>기본적인 포집매질 예시</th>
+  <th>GM 판독시 중요한 제약</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P</td>
+  <td>부유 에어로졸·입자결합 방사성물질</td>
+  <td>섬유/막 필터</td>
+  <td>입자 크기, 취급손실, 라돈·토론 자핵종, 자기흡수</td>
+</tr>
+<tr>
+  <td>G</td>
+  <td>정의된 특정 기체 화학종</td>
+  <td>특정 성분용 흡착제/트랩</td>
+  <td>기체 화학형, 돌파(breakthrough), 습도, 유량; 희가스에 일반 적용 금지</td>
+</tr>
+<tr>
+  <td>I</td>
+  <td>방사성 요오드 기체상의 특정 화학형</td>
+  <td>활성탄·함침탄·은제올라이트 등</td>
+  <td>요오드 원소형/유기형, 습도, 포집효율, 카트리지 두께와 방사선 응답</td>
+</tr>
+</tbody>
+</table>
+<p>P/I가 연속 장착된 경우 입자에 결합된 요오드는 P에서 먼저 포집될 수 있다. G와 I의 선택성도 매질에 따라 겹칠 수 있으므로 <strong>P+G+I 숫자를 무조건 합산하지 않는다.</strong> 고속 공기흐름에서 흡착제 돌파가 발생하는 경우 포집효율은 단순한 일정 값이 아니다.</p>
+<h2>8. 공기 중 농도의 최소검출가능농도 MDC_air</h2>
+<p>이 프로그램의 예제 모델은 <strong>각 5%의 제1·2종 오류를 가정한 Currie형 근사식</strong>을 일반화한 것이다. 계수시간이 같을 때 알려진 <code>2.71 + 4.65 √B</code>의 형태로 환원된다.</p>
+<pre><code class="language-text">B_g = R_b × t_g                                    [counts]
+Var_0(N_net) = B_g × (1 + t_g/t_b)                 [counts²]
+L_C ≈ 1.645 × sqrt(Var_0)                         [net counts]
+L_D ≈ 2.71 + 3.29 × sqrt(Var_0)                   [net counts]
+MDC_air ≈ L_D / (t_g × V × K × η_col × η_rec × f × F_s × F_d × F_c) [Bq/m³]
+</code></pre>
+<p><strong>주의:</strong> 이 방식은 현장 간이/교육용 근사이며 ISO 11929에 따른 완전한 측정모델과 검출특성 계산을 구현하지 않는다. 특히 배경기대계수 <code>B_g &lt; 약 10</code>에서는 연속 정규근사가 불안정하므로 정수 Poisson 기반 판정모델을 별도로 적용해야 한다. <code>L_C</code>는 관측값의 검출 결정임계이고, <code>MDC_air</code>는 방법의 검출 가능 성능으로 서로 다르다. 검출된 신호도 MDC 미만일 수 있다.</p>
+<p><strong>예:</strong> 배경 60 cpm, 각 60초, <code>B_g=60 counts</code>, <code>Var_0=120</code>, <code>L_D≈38.748 counts</code>; 위 예제의 <code>MDC_air≈38.748/(60×0.1458)≈4.429 Bq/m³</code>.</p>
+<p>실제 <code>K</code>, 채취효율, 시료체적이 불확실하거나 요오드 화학형이 모호하면 보고되는 MDC_air 역시 조건부이다.</p>
+<h2>9. 불확도와 95% 구간</h2>
+<p>통계적 표준불확도는 원시계수 기반으로 다음과 같이 계산한다.</p>
+<pre><code class="language-text">u(R_net)=sqrt(N_g/t_g²+N_b/t_b²)
+u_stat(C)=u(R_net)/(V K η_col η_rec f F_s F_d F_c)
+u_rel,sys≈sqrt(u_V,rel² + u_K,rel² + u_col,rel² + u_rec,rel² + u_f,rel²)
+u_sys(C)=|C|×u_rel,sys
+u_c(C)=sqrt(u_stat(C)²+u_sys(C)²)
+95% 근사 범위 ≈ C ± 1.96 u_c(C)
+</code></pre>
+<p>모든 불확도 입력은 <strong>상대 표준불확도(1σ, %)</strong>이다. 위 식에는 입력 변수 상관, 붕괴보정 계수의 불확도, 시료시간 오류, 계수중첩·포화, 기기 데드타임이 제외되어 있다. 검증된 불확도 예산으로 주장할 수 없다. 채취 유량 불확도는 P/G/I 간 공통 성분이다. 이들을 합산할 때 단순 제곱합은 정확하지 않을 수 있다.</p>
+<p><strong>예:</strong> <code>u(R_net)=0.2582 cps</code>, <code>D=0.1458</code>이면 <code>u_stat(C)≈1.771 Bq/m³</code>; <code>u_flow=5%, u_K=10%, u_col=5%, u_rec=5%, u_f=0%</code>이면 <code>u_rel,sys≈13.23%</code>, <code>u_sys≈1.815 Bq/m³</code>, <code>u_c≈2.536 Bq/m³</code>. 결과 <code>13.72 ± 2.54 Bq/m³(k=1)</code>으로 나타낼 수 있지만 저계수 영역에서는 비대칭 구간 사용을 검토한다.</p>
+<h2>10. 채널간 합산 여부</h2>
+<ul>
+<li>분리된 핵종 및 비중복 포집 구조가 교정자료로 입증되지 않았다면 합산하지 않는다.</li>
+<li>동일한 실제 공기량을 대표하는지 확인한다. 병렬 샘플러는 별도 유량 보정이 필요하다.</li>
+<li>공유 유량계, 공통 배경, 누설 및 환경조건으로 생긴 상관을 포함한 불확도 예산을 작성한다.</li>
+<li>P+I의 요오드 에어로졸/기체상 비율이 중요하다면 별도 감마핵종분석이나 방사화학분석을 고려한다.</li>
+</ul>
+<h2>11. 원시계수 · 배경·필드 블랭크 및 간섭</h2>
+<ul>
+<li>필터와 같은 기하학에서 배경계수·블랭크를 측정해야 한다.</li>
+<li>라돈/토론 자핵종의 단시간 기여로 총베타가 크게 바뀔 수 있다. 대기시간 재계측 또는 스펙트럼/자핵종 모형이 필요할 수 있다.</li>
+<li>시료 포집량이 많으면 방사선 자체흡수, 특히 낮은 에너지 베타 검출저하를 확인한다.</li>
+<li>정지 프리스킹의 프로브 위치/거리와 카운터 내 필터기하학은 동일 교정으로 볼 수 없다.</li>
+<li>베타/감마 교차반응, 높은 계수율의 데드타임/포화, 주변 방사선장 변화도 검증한다.</li>
+</ul>
+<h2>12. 다양한 입력 및 출력 단위</h2>
+<table>
+<thead>
+<tr>
+  <th>종류</th>
+  <th>지원 입력</th>
+  <th>지원 출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>유량</td>
+  <td>L/min, m³/h, m³/min, ft³/min</td>
+  <td>공기량 m³</td>
+</tr>
+<tr>
+  <td>채취시간</td>
+  <td>초, 분, 시간</td>
+  <td>초 및 분</td>
+</tr>
+<tr>
+  <td>채취체적</td>
+  <td>m³, L, ft³</td>
+  <td>m³</td>
+</tr>
+<tr>
+  <td>시료·배경 계수</td>
+  <td>counts (별도 계수시간), cps, cpm</td>
+  <td>cps, counts</td>
+</tr>
+<tr>
+  <td>K</td>
+  <td>cps/Bq, % (유효효율로 해석)</td>
+  <td>cps/Bq</td>
+</tr>
+<tr>
+  <td>반감기·지연시간</td>
+  <td>초, 분, 시간, 일, 년(반감기)</td>
+  <td>초, 붕괴계수</td>
+</tr>
+<tr>
+  <td>공기 중 농도</td>
+  <td>Bq/m³ 기준 산출</td>
+  <td>Bq/m³, mBq/m³, Bq/L, pCi/L, pCi/m³, μCi/m³, dpm/m³</td>
+</tr>
+</tbody>
+</table>
+<p><strong>환산 예시:</strong> <code>1 pCi = 0.037 Bq</code>, <code>1 pCi/L = 37 Bq/m³</code>, <code>1 Bq/m³ = 1000 mBq/m³ = 0.001 Bq/L ≈ 0.027027 pCi/L</code>.</p>
+<h2>13. 단위 오입력 방지 및 사용자 입력 검증</h2>
+<ul>
+<li>모든 분모(<code>V</code>, <code>K</code>, <code>η</code>, 계수시간)는 양수여야 하며 효율·회수율은 0~100% 범위를 벗어날 수 없다.</li>
+<li><code>R_net&lt;0</code>은 통계적으로 가능하므로 원래 부호를 보존한다. <strong>물리적 양수 부분과 음수 추정치를 구분한다.</strong></li>
+<li>필터/매질 미확인, 미교정 계수응답 K, 포집 중첩, 긴 붕괴지연, 유량변동이 있으면 경고한다.</li>
+<li>G 채널을 일반 희가스 모니터로 취급하지 않는다.</li>
+<li>95% 정규근사 구간이 음수로 갈 수 있으며 이는 음의 실제 방사능을 뜻하지 않는다.</li>
+</ul>
+<h2>14. 단계별 결과표 해석</h2>
+<p>각 필터에 대해 채취체적, 총/배경 계수, 순계수율, K, 포집효율, 회수율, 시료분율, 붕괴상수, 3개 붕괴계수, 계측시 방사능, 유효응답, 분모, 최종농도, 계수통계/결합 표준불확도, 결정임계와 검출가능계수, 공기 중 MDC를 순서대로 출력한다.</p>
+<p>CSV/JSON은 전체 입력조건과 단계별 수치를 포함한다. PNG/JPG는 가독성이 높은 요약 보고서 이미지이며, PDF는 브라우저 <code>인쇄 → PDF로 저장</code> 기능을 사용한다. 출력이 규제기관에 대한 공식 보고서를 자동으로 구성하거나 품질보증 절차를 대체하지는 않는다.</p>
+<h2>15. 검증 예제</h2>
+<table>
+<thead>
+<tr>
+  <th>경우</th>
+  <th>입력</th>
+  <th>예상 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>기본 P</td>
+  <td>180/60 cpm, 각 60 s, Q=30 L/min, Ts=30 min, K=.2, ηcol=.9, ηrec=.9, f=1, 무붕괴</td>
+  <td>약 13.7174 Bq/m³</td>
+</tr>
+<tr>
+  <td>영 신호 G</td>
+  <td>총=배경=60 cpm, 각 60 s</td>
+  <td>0 Bq/m³ 추정, 검출 불충족, MDC는 양수</td>
+</tr>
+<tr>
+  <td>cpm↔cps</td>
+  <td>180 cpm ↔ 3 cps</td>
+  <td>결과 동일</td>
+</tr>
+<tr>
+  <td>붕괴 보정</td>
+  <td>반감기 8.02 d, 1일 지연</td>
+  <td>무붕괴 대비 보정후 농도 상승</td>
+</tr>
+<tr>
+  <td>체적 2배</td>
+  <td>동일 필터 계수와 K, 체적만 2배</td>
+  <td>C 및 MDC_air 각각 1/2</td>
+</tr>
+<tr>
+  <td>교정응답 2배</td>
+  <td>동일 계수, K만 2배</td>
+  <td>C 및 MDC_air 각각 1/2</td>
+</tr>
+<tr>
+  <td>비대칭 배경시간</td>
+  <td>시료 60초, 배경 600초</td>
+  <td>단순 통계불확도 개선</td>
+</tr>
+<tr>
+  <td>G 희가스 적용</td>
+  <td>흡착 근거 없이 Xe/Kr 대상 지정</td>
+  <td>정량해석 제한 경고 확인</td>
+</tr>
+</tbody>
+</table>
+<h2>16. 참고문헌 및 권위 있는 자료</h2>
+<ol>
+<li><strong>ISO 20044:2022</strong>, <em>Measurement of radioactivity in the environment — Air: aerosol particles — Test method using sampling by filter media</em>. <a href="https://www.iso.org/standard/73960.html">ISO</a> — 입자 필터 채취의 적용 범위.</li>
+<li><strong>IAEA Safety Reports Series No. 64</strong>, <em>Programmes and Systems for Source and Environmental Radiation Monitoring</em>. <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1427_web.pdf">IAEA PDF</a> — 입자상과 요오드 포집 매질, 유량·체적 및 방출 모니터링 개념.</li>
+<li><strong>CNSC REGDOC-2.7.2 Vol. II</strong>, <em>Technical and Management System Requirements for Dosimetry Services</em>. <a href="https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/regulatory-documents/published/html/regdoc2-7-2-v2/index.cfm">CNSC</a> — 채취 공기량과 최소측정가능농도, 불확도에 대한 지침.</li>
+<li><strong>EPA</strong>, <em>Radiological Laboratory Sample Analysis Guide for Incidents of National Significance — Radionuclides in Air</em>. <a href="https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100433H.TXT">EPA</a> — 공기시료 핵종분석 및 붕괴보정, 시료기하학 등의 문제.</li>
+<li><strong>DOE-HDBK-1122-2009</strong>, <em>Radiological Control Technician Training</em>. <a href="https://www.energy.gov/documents/doe-hdbk-1122-2009part62013revpdf">DOE</a> — 방사능 공기채취 및 여과매질, 포집조건.</li>
+<li><strong>ISO 11929-1:2025</strong>, <em>Determination of the characteristic limits (decision threshold, detection limit and coverage interval) for measurements of ionizing radiation — Part 1</em>. <a href="https://www.iso.org/standard/90839.html">ISO</a> — 검출한계 개념의 표준적 근거. 본 앱은 해당 표준의 전체 절차를 구현하지 않음.</li>
+<li><strong>JCGM 100/101</strong>, <em>Guide to the Expression of Uncertainty in Measurement / Monte Carlo propagation</em>. <a href="https://www.bipm.org/en/publications/guides">BIPM</a> — 합성 측정불확도 원칙.</li>
+<li><strong>IAEA GSG-19</strong>, <em>Monitoring for Protection of the Public and the Environment</em>. <a href="https://nucleus.iaea.org/sites/nss-oui/Published%20Chunks/m_752796bd-f535-4ae1-a55a-e6fdae665dfd/c_a646026a-5e9b-420f-b7aa-2badb8cd2076__1_0.Html">IAEA</a> — 에어로졸/방사성 요오드 감시수단의 구분.</li>
+</ol>
+<h2>17. 용어집</h2>
+<ul>
+<li><strong>GM-Frisker:</strong> 가이거-뮐러 기반 휴대용 직접계측 장치. 필터 형상·배치에 따라 효율이 달라진다.</li>
+<li><strong>GM-Counter:</strong> GM 검출기를 이용한 계수 장치. 전용 시료 홀더와 기하학이 다를 수 있다.</li>
+<li><strong>K (유효응답):</strong> 특정 계측조건에서 Bq당 관측되는 순계수율(cps/Bq).</li>
+<li><strong>MDA/MDC_air:</strong> 계측방법의 최소검출가능방사능/공기 중 최소검출가능농도. 검출 결정을 위한 임계 계수와 다르다.</li>
+<li><strong>Currie:</strong> 계수자료에서 검출 결정 및 검출능력을 논의하는 통계적 틀.</li>
+<li><strong>Poisson 계수통계:</strong> 고정 관찰시간에 계수된 방사선 사건 수의 통계적 모델.</li>
+<li><strong>Field blank:</strong> 시료 채취 없이 동일 처리·운송 과정을 거친 대조 필터.</li>
+<li><strong>Breakthrough:</strong> 흡착제 포집능을 넘어 기체가 후단으로 통과하는 현상.</li>
+<li><strong>동일 유로(shared train):</strong> 동일한 시료 공기가 연속 필터 단계를 통과하는 채취 계통.</li>
+</ul>
+</section><section class="airguide" style="margin-top:26px;padding:20px;border:2px solid var(--line);border-radius:14px;background:var(--paper)"><h1 id="iso7503">GM Frisker Lab v2.0 — ISO 7503 표면오염 평가(직접법·간접법) 안내서</h1>
+<p><strong>버전:</strong> 2.0 (2026-12-04)<br />
+<strong>목적:</strong> 표면오염 감시기 지시값과 스미어 시료 계수로부터 단위면적당 방사능(Bq/cm²)과 특성한계를 계산하는 과정의 설명.<br />
+<strong>적용 범위:</strong> 연구, 교육, 내부 사전분석. 규격 적합성 인증·교정증명·규제 판정은 수행하지 않는다.</p>
+<blockquote>
+<p><strong>중요:</strong> ISO 7503은 설비·시설·방사성물질 용기·밀봉선원 등의 표면을 대상으로 하며 <strong>피부와 의류의 오염에는 적용되지 않는다.</strong> 이 모듈은 공개된 표준의 개념과 일반식에 따른 독립 구현이며, 표준 원문의 조항을 재현하거나 대체하지 않는다. 실제 업무에는 표준 원문과 기관 절차서를 확인한다.</p>
+</blockquote>
+<h2>1. 두 가지 평가 방법</h2>
+<table>
+<thead><tr><th>구분</th><th>직접법</th><th>간접법 (스미어, wipe test)</th></tr></thead>
+<tbody>
+<tr><td>측정 대상</td><td>고착성 + 제거성 오염의 합</td><td>제거성(비고착성) 오염만</td></tr>
+<tr><td>측정 방식</td><td>표면오염 감시기를 표면 가까이에 두고 계수</td><td>정해진 면적을 문지른 시료를 계수기로 계수</td></tr>
+<tr><td>쓰기 어려운 경우</td><td>주변 방사선이 높은 곳, 접근이 어려운 형상, 저에너지 β</td><td>F를 모를 때 정량성이 낮음, 고착성 오염은 못 봄</td></tr>
+</tbody>
+</table>
+<p>두 방법을 함께 쓰면 총 오염과 제거성 오염을 나누어 볼 수 있다. 다만 차이(고착성 추정)는 두 측정이 같은 표면·같은 핵종을 대표하고 제거인자가 실험으로 정해졌을 때만 의미가 있다.</p>
+<h2>2. 기본 식</h2>
+<pre><code>직접법   a   = (r_g − r_0) / (ε_i · W · ε_s)          [Bq/cm²]
+간접법   a_r = (r_g − r_0) / (ε_i · F · S · ε_s)      [Bq/cm²]
+공통형   a   = w · (r_g − r_0),   w = 교정인자 [(Bq/cm²)/s⁻¹]
+</code></pre>
+<ul>
+<li><code>r_g</code>, <code>r_0</code>: 시료 총계수율과 배경계수율 (s⁻¹). 원시계수이면 <code>r = n / t</code>.</li>
+<li><code>ε_i</code>: 기기효율. 기준선원의 표면방출률(2π 방향으로 나오는 입자 수/초)당 순계수율.</li>
+<li><code>W</code>: 검출창 면적 (cm²). <code>S</code>: 스미어로 문지른 면적 (cm², 보통 100 cm²).</li>
+<li><code>ε_s</code>: 선원효율. 표면방출률 ÷ 방사능. 표면 재질·자기흡수·후방산란에 따라 달라진다.</li>
+<li><code>F</code>: 제거인자. 한 번 문질러 떼어낸 방사능 ÷ 문지르기 전 제거성 방사능.</li>
+<li>핵종별 교정인자 <code>C(A)</code>를 알고 있으면 <code>w = C(A)</code>로 직접 입력할 수 있다.</li>
+</ul>
+<h2>3. 실측값이 없을 때의 보수적 기본값</h2>
+<table>
+<thead><tr><th>항목</th><th>기본값</th><th>쓰는 조건</th></tr></thead>
+<tbody>
+<tr><td>ε_s</td><td>0.5</td><td>β 방출체, E_βmax ≥ 0.4 MeV</td></tr>
+<tr><td>ε_s</td><td>0.25</td><td>β 방출체 0.15 MeV &lt; E_βmax &lt; 0.4 MeV, α 방출체</td></tr>
+<tr><td>F</td><td>0.1 (10 %)</td><td>제거인자를 실험으로 정하지 않은 경우</td></tr>
+<tr><td>S</td><td>100 cm²</td><td>가능하면 이 면적을 문지른다</td></tr>
+</tbody>
+</table>
+<p>이 값들은 ISO 7503-1:1988이 제시한 뒤 널리 쓰이는 보수적 값이다. 2016년 개정판(ISO 7503-3)은 핵종의 방출 자료를 반영한 교정인자 산정을 다루므로, 핵종이 확인된 경우에는 표준 원문에 따라 구한 핵종별 값을 쓰는 것이 원칙이다. 프로그램은 값을 자동으로 고르지 않으며 화면의 버튼은 입력 편의 기능이다.</p>
+<h2>4. 기준선원으로 ε_i 구하기</h2>
+<pre><code>ε_i = (r_cal − r_0) / (q_2π · g)
+g   = W / S_선원   (선원 유효면적이 검출창보다 클 때)
+g   = 1            (선원이 검출창 안에 모두 들어올 때)
+</code></pre>
+<p><code>q_2π</code>는 교정성적서의 표면방출률(s⁻¹)이다. 교정 때의 선원–검출기 거리와 기하학은 실제 측정과 같아야 한다. 스미어 계수기의 ε_i는 스미어 시료와 같은 기하학에서 따로 정한다.</p>
+<h2>5. 불확도</h2>
+<pre><code>u²(a) = w² · (r_g/t_g + r_0/t_0) + a² · u_rel²(w)
+u_rel²(w) = u_rel²(ε_i) + u_rel²(ε_s)                         (직접법)
+u_rel²(w) = u_rel²(ε_i) + u_rel²(ε_s) + u_rel²(F) + u_rel²(S)  (간접법)
+</code></pre>
+<p>첫 항은 계수통계, 둘째 항은 교정인자의 불확도다. 레이트미터(시정수 τ)의 지시값을 쓸 때는 계수시간 자리에 2τ를 넣는다. 모든 상대 불확도는 표준불확도(1σ)로 입력한다.</p>
+<h2>6. 특성한계 — 결정임계값, 검출한계, 포함구간</h2>
+<pre><code>ũ²(ã) = w² · [(ã/w + r_0)/t_g + r_0/t_0] + ã² · u_rel²(w)     참값이 ã일 때의 불확도
+a*    = k(1−α) · ũ(0) = k(1−α) · w · sqrt(r_0/t_g + r_0/t_0)   결정임계값
+a#    = a* + k(1−β) · ũ(a#)                                    검출한계
+α = β 이면  a# = (2·a* + k²·w/t_g) / (1 − k²·u_rel²(w))
+</code></pre>
+<ul>
+<li><strong>결정임계값 a*</strong>: 측정값이 이 값을 넘으면 "오염이 있다"고 판단한다. 오염이 없는데 있다고 판단할 확률이 α다.</li>
+<li><strong>검출한계 a#</strong>: 이 크기의 오염이 실제로 있을 때 놓칠 확률이 β가 되는 가장 작은 값이다. 측정 방법의 능력을 나타내며 측정값과 비교하는 값이 아니다.</li>
+<li><strong>측정조건 적합성</strong>: 검출한계가 기준값보다 작아야 그 측정으로 기준 충족 여부를 확인할 수 있다. 크면 계수시간을 늘리거나 배경을 줄인다. 프로그램은 필요한 시료 계수시간을 함께 제시한다.</li>
+<li><code>k²·u_rel²(w) ≥ 1</code>이면 검출한계가 존재하지 않는다. 교정인자의 불확도가 너무 큰 경우다.</li>
+</ul>
+<pre><code>ω  = Φ(a / u(a))
+a◁ = a − k_p · u(a),   p = ω · (1 − γ/2)        포함구간 하한
+a▷ = a + k_q · u(a),   q = 1 − ω · γ/2          포함구간 상한
+â  = a + u(a) · exp(−a² / 2u²(a)) / (ω · sqrt(2π))    최선추정값
+u(â) = sqrt(u²(a) − (â − a) · â)
+</code></pre>
+<p>측정값 a는 음수가 될 수 있지만 포함구간과 최선추정값은 "참값은 0 이상"이라는 조건을 반영하므로 음수가 되지 않는다. 계수가 10 미만인 저계수 영역에서는 이 정규근사가 부정확할 수 있다.</p>
+<h2>7. 검증 예제 (교육용 기본값)</h2>
+<table>
+<thead><tr><th>항목</th><th>직접법</th><th>간접법</th></tr></thead>
+<tbody>
+<tr><td>총계수율 / 배경</td><td>180 / 60 cpm</td><td>90 / 30 cpm</td></tr>
+<tr><td>계수시간 t_g = t_0</td><td>60 s</td><td>60 s</td></tr>
+<tr><td>교정 항</td><td>ε_i 0.40 · W 15.5 cm² · ε_s 0.5</td><td>ε_i 0.40 · F 0.1 · S 100 cm² · ε_s 0.5</td></tr>
+<tr><td>u_rel(w)</td><td>10 %</td><td>11.18 %</td></tr>
+<tr><td>w</td><td>0.322581 (Bq/cm²)/s⁻¹</td><td>0.5 (Bq/cm²)/s⁻¹</td></tr>
+<tr><td>측정값 a</td><td>0.645161 Bq/cm²</td><td>0.5 Bq/cm²</td></tr>
+<tr><td>u(a)</td><td>0.105354 Bq/cm²</td><td>0.107044 Bq/cm²</td></tr>
+<tr><td>결정임계값 a*</td><td>0.096873 Bq/cm²</td><td>0.106175 Bq/cm²</td></tr>
+<tr><td>검출한계 a#</td><td>0.214085 Bq/cm²</td><td>0.243118 Bq/cm²</td></tr>
+<tr><td>95 % 포함구간</td><td>[0.438670, 0.851652]</td><td>[0.290201, 0.709802]</td></tr>
+</tbody>
+</table>
+<p>위 수치는 프로그램과 별도로 작성한 독립 계산과 일치함을 확인했다. 수치 검증은 식의 구현이 맞는지를 볼 뿐이며 실제 계측기의 교정 검증을 뜻하지 않는다.</p>
+<h2>8. 피부 오염 참고 환산</h2>
+<p>ISO 7503의 범위 밖이지만, 직접법 최선추정값에 사용자가 입력한 피부선량률 환산계수와 오염 지속시간을 곱해 등가선량을 어림하는 칸을 두었다. 환산계수는 내장되어 있지 않다. 핵종, 평균 면적, 피부 깊이가 맞는 문헌값을 직접 입력해야 하며, 피부 오염 측정에는 피부용 교정과 절차가 따로 필요하다. 자세한 내용은 통합 홈의 "피부 표면오염 지침서 노트 + 시뮬레이터"를 참고한다.</p>
+<h2>9. 자주 하는 실수</h2>
+<ul>
+<li>cpm과 cps를 섞어 입력한다 → 입력 방식을 바꾸면 프로그램이 수치를 환산해 물리량을 유지한다.</li>
+<li>효율(4π 기준, 방사능당 계수율)을 ε_i 자리에 넣는다 → ε_i는 표면방출률(2π) 기준이다. 4π 효율을 알고 있으면 교정인자 C(A) 입력 방식을 쓴다.</li>
+<li>검출한계와 측정값을 비교한다 → 측정값은 결정임계값과, 검출한계는 기준값과 비교한다.</li>
+<li>F 기본값으로 얻은 제거성 오염을 직접법 값에서 빼 고착성 오염을 "정량"한다 → 기본값은 보수적 가정이므로 차이는 참고로만 본다.</li>
+<li>프로브 면적보다 작은 점 오염을 면적 평균값으로만 해석한다 → 기존 "오염 시나리오"·"다지점 지도" 기능을 함께 쓴다.</li>
+</ul>
+<h2>10. 참고문헌</h2>
+<ol>
+<li><strong>ISO 7503-1:2016</strong>, <em>Measurement of radioactivity — Measurement and evaluation of surface contamination — Part 1: General principles</em>.</li>
+<li><strong>ISO 7503-2:2016</strong>, <em>— Part 2: Test method using wipe-test samples</em>.</li>
+<li><strong>ISO 7503-3:2016</strong>, <em>— Part 3: Apparatus calibration</em>.</li>
+<li><strong>ISO 7503-1:1988</strong>, <em>Evaluation of surface contamination — Part 1: Beta-emitters (maximum beta energy greater than 0,15 MeV) and alpha-emitters</em> — 보수적 기본값 ε_s, F의 출처.</li>
+<li><strong>ISO 8769</strong>, 표면오염 감시기 교정용 기준선원 규격 — 표면방출률로 인증된 선원.</li>
+<li><strong>ISO 11929-1</strong>, <em>Determination of the characteristic limits (decision threshold, detection limit and limits of the coverage interval) for measurements of ionizing radiation — Part 1: Elementary applications</em>.</li>
+</ol>
+<p><strong>주의:</strong> 표준 원문은 유료 문서이며 이 안내서는 원문을 인용·재현하지 않는다. 판과 조항은 사용 시점의 최신판으로 확인한다.</p>
+</section><footer>교육·연구용. 실측 계측기 교정·규격 적합성·법규 판정을 보증하지 않습니다.</footer></main></div><script>
+(function(){const ids=['quick','counts','countstats','mda','scan','spatial','inversion','uncertainty','units','validation'];const digest='888fa60f08bc9df572f798f423de3e823f6f0413c70e8dec0bbcdf3b84df7fff';const key='gm-frisker-mobile-auth-session-v12',remember='gm-frisker-mobile-auth-remember-v12';const off='4350f871';function fallback(str){let n=2166136261>>>0;for(let i=0;i<str.length;i++)n=Math.imul(n^str.charCodeAt(i),16777619)>>>0;return n.toString(16).padStart(8,'0')}async function hash(p){const txt='gm-frisker-mobile-v12|'+p;if(!crypto?.subtle||!window.TextEncoder)return 'offline:'+fallback(txt);const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(data)].map(x=>x.toString(16).padStart(2,'0')).join('')}function valid(){try{if(sessionStorage.getItem(key)===digest)return true;const r=JSON.parse(localStorage.getItem(remember)||'null');return r&&r.digest===digest&&r.until>Date.now()}catch(e){return false}}function unlock(){document.body.classList.remove('locked');document.getElementById('manualGate').hidden=true}if(valid())unlock();document.getElementById('manualLogin').addEventListener('submit',async(e)=>{e.preventDefault();const p=document.getElementById('manualPassword').value;const h=await hash(p);if(h===digest||h==='offline:'+off){try{sessionStorage.setItem(key,digest)}catch(e){}unlock()}else{document.getElementById('manualError').textContent='비밀번호를 다시 확인하십시오.'}});const css=document.documentElement.style;let size=17;document.getElementById('guideTheme').onclick=()=>document.body.classList.toggle('dark');document.getElementById('textMinus').onclick=()=>{size=Math.max(13,size-1);css.setProperty('--fontsize',size+'px')};document.getElementById('textPlus').onclick=()=>{size=Math.min(28,size+1);css.setProperty('--fontsize',size+'px')};document.getElementById('printGuide').onclick=()=>window.print();let t;document.getElementById('guideSearch').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{let q=e.target.value.toLowerCase().trim(),txt=document.getElementById('guideContent').innerText.toLowerCase();let matches=q?txt.split(q).length-1:0;document.getElementById('searchResult').textContent=q?`“${e.target.value}” 약 ${matches}회 등장 · 브라우저의 페이지 찾기(Ctrl/⌘+F)도 사용할 수 있습니다.`:'검색어를 입력하면 등장 횟수를 표시합니다.'},150)});
+})();
+</script></body></html>

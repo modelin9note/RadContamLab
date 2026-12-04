@@ -1,0 +1,23 @@
+/* v2.0 ISO 7503 표면오염 모듈 + 통합 홈 연결. Air 모듈(v1.5)의 air-* 스타일을 재사용한다. */
+#view-iso7503 [hidden]{display:none!important}
+#view-iso7503 .air-header-action a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.iso-methods{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}.iso-methods .air-consent{margin:4px 0}
+.iso-unit{font-weight:400}
+.iso-resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.iso-resultgrid .air-resultcard h4{flex-wrap:wrap}
+.iso-combined{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.iso-combined>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.iso-combined span,.iso-combined small{display:block;font-size:.75rem;color:var(--muted)}
+.iso-combined strong{display:block;font-size:1.05rem;margin:4px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#isoCalApply{margin-top:8px}
+.suite-links{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.suite-links a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--ink);text-decoration:none;font-weight:650;font-size:.8rem}
+.suite-links a:hover{border-color:var(--accent)}
+a.btn.suite-home{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+a.mobile-hbtn{display:inline-grid;place-items:center;text-decoration:none}
+a.mobile-menu-option{text-decoration:none;color:var(--ink)}
+@media(max-width:900px){.iso-resultgrid{grid-template-columns:1fr}.iso-combined{grid-template-columns:1fr}}
+@media(max-width:540px){#view-iso7503 .air-header-action a.btn{flex:1;min-height:44px}.mobile-quick .mobile-tab{font-size:10.5px}}
+@media(max-width:350px){.mobile-quick .mobile-tab .mobile-icon{font-size:20px}}
+
+.iso-off>.air-form,.iso-off>.air-quickstrip,.iso-off>details{opacity:.45}
