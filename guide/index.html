@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>피부 표면오염 지침서 노트 + 시뮬레이터</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d5cc0'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white'%3E%E2%98%A2%3C/text%3E%3C/svg%3E">
+<style id="gate-css">
+:root{--bg:#f3f5f9;--panel:#fff;--line:#c4cddb;--text:#1b2633;--muted:#4e5c6f;--brand:#1d5cc0;--brand2:#0d4396;--bad:#b42a24;--badbg:#fde7e5}
+@media (prefers-color-scheme:dark){:root{--bg:#0e131a;--panel:#161d27;--line:#3a4759;--text:#e5ecf4;--muted:#a3b4c7;--brand:#6da7ff;--brand2:#93bdff;--bad:#ff7269;--badbg:#3c1a18}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+#gate{min-height:100%;display:grid;place-items:center;padding:1.2rem calc(1rem + env(safe-area-inset-right)) calc(1.2rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left))}
+.box{width:min(26rem,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.4rem 1.3rem;box-shadow:0 10px 40px rgba(16,24,40,.12)}
+.logo{width:3.2rem;height:3.2rem;border-radius:14px;background:linear-gradient(135deg,#1d5cc0,#0e97a5);color:#fff;display:grid;place-items:center;font-size:1.7rem;margin-bottom:.8rem}
+h1{font-size:1.2rem;line-height:1.35;margin:0 0 .3rem}
+p{margin:.2rem 0;color:var(--muted);font-size:.95rem}
+label{display:block;font-weight:700;margin:1.1rem 0 .35rem;font-size:.95rem}
+.pw{display:flex;gap:.4rem}
+input[type=password],input[type=text]{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.65rem .75rem;min-height:3rem}
+input:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:inherit;min-height:3rem;padding:0 .9rem}
+#go{width:100%;margin-top:.9rem;background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;font-size:1.02rem}
+#go:hover{background:var(--brand2)} #go:disabled{opacity:.6;cursor:progress}
+@media (prefers-color-scheme:dark){#go{color:#0b1220}}
+.rem{display:flex;align-items:center;gap:.5rem;margin:.9rem 0 0;font-weight:400;color:var(--muted);font-size:.93rem;min-height:2.2rem}
+.rem input{width:1.25rem;height:1.25rem;flex:none}
+#msg{min-height:1.5rem;margin-top:.7rem;font-size:.95rem}
+#msg.bad{color:var(--bad);background:var(--badbg);border-radius:8px;padding:.45rem .65rem}
+.foot{margin-top:1rem;font-size:.82rem;color:var(--muted)}
+.shake{animation:sh .3s} @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+.spin{display:inline-block;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-.15em;margin-right:.4em} @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form class="box" id="form" autocomplete="on">
+    <div class="logo" aria-hidden="true">☢</div>
+    <h1>피부 표면오염 지침서 노트 + 시뮬레이터</h1>
+    <p>확인된 사용자만 볼 수 있습니다. 비밀번호를 입력해 주세요.</p>
+    <label for="pw">비밀번호</label>
+    <div class="pw">
+      <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="msg">
+      <button type="button" id="eye" aria-label="비밀번호 보이기" title="비밀번호 보이기/가리기">👁</button>
+    </div>
+    <label class="rem"><input type="checkbox" id="rem"> 이 기기에서 기억하기 <span>(공용 컴퓨터에서는 끄세요)</span></label>
+    <button id="go" type="submit">열기</button>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <div class="foot">내용은 암호화되어 있으며, 비밀번호가 맞아야 이 브라우저 안에서 풀립니다. 비밀번호는 어디로도 전송되지 않습니다.</div>
+  </form>
+  <noscript><p style="padding:1rem">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
+</div>
+<script>
+(function () {
+  'use strict';
+  var META = {"v":1,"id":"29fe7ac9a7","salt":"avl79XJXTuv0wFkqkx2Kqg==","iter":600000,"gz":"d/z30B-Ux55ftq.bin","raw":"d/pqdJlO2iWSoa.bin"};
+  var KS = 'site7503:key:' + META.id;                       // 풀린 열쇠를 넣어 두는 자리(비밀번호 자체는 저장하지 않는다)
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), pw = $('pw'), go = $('go'), msg = $('msg'), rem = $('rem'), fails = 0, busy = false;
+  function say(t, bad, spin) { msg.className = bad ? 'bad' : ''; msg.innerHTML = ''; if (spin) { var s = document.createElement('span'); s.className = 'spin'; msg.appendChild(s); } msg.appendChild(document.createTextNode(t)); }
+  function b64d(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64e(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function store(kind) { try { return window[kind]; } catch (e) { return null; } }
+  function saved() { var a = ['sessionStorage', 'localStorage']; for (var i = 0; i < a.length; i++) { try { var v = store(a[i]) && store(a[i]).getItem(KS); if (v) return { raw: b64d(v), remembered: a[i] === 'localStorage' }; } catch (e) { /* 저장소를 쓸 수 없는 환경 */ } } return null; }
+  function forget() { ['sessionStorage', 'localStorage'].forEach(function (k) { try { var st = store(k); if (!st) return; for (var i = st.length - 1; i >= 0; i--) { var n = st.key(i); if (n && n.indexOf('site7503:key:') === 0) st.removeItem(n); } } catch (e) { /* noop */ } }); }
+  function keep(raw, remember) { forget(); try { (remember ? localStorage : sessionStorage).setItem(KS, b64e(raw)); } catch (e) { /* 기억하지 못해도 이번에는 열린다 */ } }
+
+  function derive(password) {
+    var enc = new TextEncoder().encode(password.normalize ? password.normalize('NFC') : password);
+    return crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveBits'])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: b64d(META.salt), iterations: META.iter, hash: 'SHA-256' }, k, 256); })
+      .then(function (bits) { return new Uint8Array(bits); });
+  }
+  function unseal(key, buf) { var u = new Uint8Array(buf); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12) }, key, u.subarray(12)); }
+  function gunzip(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
+  function get(url) { return fetch(url + '?v=' + META.id, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('net'); return r.arrayBuffer(); }, function () { throw new Error('net'); }); }
+
+  /** 열쇠로 내용을 풀어 프로그램을 시작한다. 열쇠가 틀리면 'key' 오류 */
+  function open(raw, remembered) {
+    var gz = typeof DecompressionStream === 'function', key;
+    return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
+      .then(function (k) { key = k; return get(gz ? META.gz : META.raw); })
+      .then(function (buf) { return unseal(key, buf).catch(function () { throw new Error('key'); }); })
+      .then(function (plain) { return gz ? gunzip(plain) : plain; })
+      .then(function (plain) { return JSON.parse(new TextDecoder().decode(plain)); })
+      .then(function (bundle) { boot(bundle, key, remembered); });
+  }
+  function boot(bundle, key, remembered) {
+    var cache = {};
+    window.__SITE = {
+      remembered: !!remembered,
+      /** 암호화된 그림을 풀어 blob 주소로 준다 */
+      fig: function (name) {
+        if (cache[name]) return cache[name];
+        var f = bundle.figs[name];
+        if (!f) return Promise.reject(new Error('no such figure'));
+        return (cache[name] = get('f/' + f[0] + '.bin').then(function (buf) { return unseal(key, buf); }).then(function (plain) { return URL.createObjectURL(new Blob([plain], { type: f[1] })); }).catch(function (e) { delete cache[name]; throw e; }));
+      },
+      lock: function () { forget(); location.reload(); }
+    };
+    document.title = bundle.title;
+    var st = document.createElement('style'); st.textContent = bundle.css; document.head.appendChild(st);
+    var g = $('gate-css'); if (g) g.remove();
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.body.innerHTML = bundle.body;
+    var sc = document.createElement('script'), url = URL.createObjectURL(new Blob([bundle.js], { type: 'text/javascript' }));
+    sc.onload = function () { URL.revokeObjectURL(url); };
+    sc.src = url; document.body.appendChild(sc);
+  }
+  function fail(e) {
+    busy = false; go.disabled = false; go.textContent = '열기';
+    if (e && e.message === 'net') { say('자료를 내려받지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.', true); return; }
+    if (e && e.message === 'key') {
+      fails++; forget();
+      say('비밀번호가 맞지 않습니다.' + (fails >= 3 ? ' 대소문자와 한/영 상태를 확인해 주세요.' : ''), true);
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+      pw.value = ''; pw.focus();
+      if (fails >= 5) { go.disabled = true; var left = Math.min(30, 2 * (fails - 4)); var t = setInterval(function () { go.textContent = left + '초 뒤에 다시'; if (left-- <= 0) { clearInterval(t); go.disabled = false; go.textContent = '열기'; } }, 1000); }
+      return;
+    }
+    say('열지 못했습니다: ' + (e && e.message || e), true);
+  }
+
+  if (!(window.crypto && crypto.subtle)) { say('이 브라우저(또는 http:// 주소)에서는 열 수 없습니다. https:// 주소로, 최신 브라우저에서 열어 주세요.', true); go.disabled = true; pw.disabled = true; return; }
+  $('eye').addEventListener('click', function () { var show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; this.setAttribute('aria-label', show ? '비밀번호 가리기' : '비밀번호 보이기'); pw.focus(); });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy || !pw.value) return;
+    busy = true; go.disabled = true; say('확인하는 중…', false, true);
+    var remember = rem.checked;
+    derive(pw.value).then(function (raw) { return open(raw, remember).then(function () { keep(raw, remember); }); }).catch(fail);
+  });
+  var s = saved();
+  if (s) { busy = true; go.disabled = true; say('여는 중…', false, true); open(s.raw, s.remembered).catch(function (e) { if (e && e.message === 'key') { forget(); busy = false; go.disabled = false; say('다시 확인이 필요합니다. 비밀번호를 입력해 주세요.'); pw.focus(); } else fail(e); }); }
+  else pw.focus();
+})();
+</script>
+</body>
+</html>
